@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.6",
-  "build": "20261128.1923",
-  "publishedAt": "2026-11-28T11:30:15Z",
+  "version": "1.6.7",
+  "build": "20261128.2336",
+  "publishedAt": "2026-11-28T15:41:28Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.6",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.7",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.6/FileBox_v1.6.6_b20261128.1923.dmg",
-    "size": 13637153,
-    "sha256": "d9df8232fb4328175590a53b780a515bf85111e4fb8744551080144621e4ffd0"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.7/FileBox_v1.6.7_b20261128.2336.dmg",
+    "size": 13821424,
+    "sha256": "2f425ddf35046f5af722c7c327648eafb1e59540e53fcd8aa62cc009f4a5ce63"
   },
   "summary": {
     "zh-Hans": [
-      "主窗口变窄时，工具栏会横跨文件列表和预览栏，操作按钮仍可见。",
-      "HTML 预览的全局脚本开关在窗口之间同步，重启后也会保留。",
-      "主窗口、快捷窗口和设置页统一使用单色系统图标，界面动效跟随系统的「减少动态效果」设置。"
+      "在文件列表里预览音频和视频时，点击播放即可收听或观看。音频支持拖动进度、快进后退和调整倍速。",
+      "预览栏和独立窗口的常用操作都移到了顶部。纯文本和 HTML 源码支持查找和复制全文。",
+      "连续复制长文本时会保留最后一次复制的内容。切换预览会取消旧文件的读取。"
     ],
     "en": [
-      "In narrow windows, the toolbar spans the file list and preview pane to keep actions visible.",
-      "The global HTML script setting syncs across previews and is remembered after restarting FileBox.",
-      "The main window, quick panel, and settings use matching monochrome system icons. Animations respect Reduce Motion."
+      "Play audio and video directly in the preview pane. For audio, scrub, skip forward or back, and change playback speed.",
+      "Common preview controls now sit at the top of the pane and standalone window. Find and copy full text in plain text files and HTML source.",
+      "When copying long files in succession, the latest copy is preserved. Switching previews cancels the previous file read."
     ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.7",
-  "build": "20261128.2336",
-  "publishedAt": "2026-11-28T15:41:28Z",
+  "version": "1.6.8",
+  "build": "20261129.0409",
+  "publishedAt": "2026-11-28T20:14:59Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.7",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.8",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.7/FileBox_v1.6.7_b20261128.2336.dmg",
-    "size": 13821424,
-    "sha256": "2f425ddf35046f5af722c7c327648eafb1e59540e53fcd8aa62cc009f4a5ce63"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.8/FileBox_v1.6.8_b20261129.0409.dmg",
+    "size": 13766282,
+    "sha256": "567cb2667a41655f0a51f78f61e647ae590612badd3f5d117405617018f37187"
   },
   "summary": {
     "zh-Hans": [
-      "在文件列表里预览音频和视频时，点击播放即可收听或观看。音频支持拖动进度、快进后退和调整倍速。",
-      "预览栏和独立窗口的常用操作都移到了顶部。纯文本和 HTML 源码支持查找和复制全文。",
-      "连续复制长文本时会保留最后一次复制的内容。切换预览会取消旧文件的读取。"
+      "升级后，有文件的旧「中转」和「收藏」会加入常用目录，文件保留在原处。",
+      "旧目录的文件动态历史和排除规则会一起迁移。暂时离线的目录会在后续启动时重试。",
+      "在快捷窗口查看「文件动态」时，拖入文件不会再意外移动到第一个常用目录。"
     ],
     "en": [
-      "Play audio and video directly in the preview pane. For audio, scrub, skip forward or back, and change playback speed.",
-      "Common preview controls now sit at the top of the pane and standalone window. Find and copy full text in plain text files and HTML source.",
-      "When copying long files in succession, the latest copy is preserved. Switching previews cancels the previous file read."
+      "After updating, existing Transit and Favorites folders that contain files appear in Common Folders. Your files stay where they are.",
+      "Activity history and exclusion rules move with the old folders. FileBox retries offline folders on a later launch.",
+      "Dropping files while viewing Recent Activity in the quick panel no longer moves them to the first common folder."
     ]
   }
 }

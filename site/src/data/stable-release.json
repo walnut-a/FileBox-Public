@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "channel": "stable",
   "version": "1.6.8",
-  "build": "20261129.0409",
-  "publishedAt": "2026-11-28T20:14:59Z",
+  "build": "20261129.0453",
+  "publishedAt": "2026-11-28T20:59:36Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
   "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.8",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.8/FileBox_v1.6.8_b20261129.0409.dmg",
-    "size": 13766282,
-    "sha256": "567cb2667a41655f0a51f78f61e647ae590612badd3f5d117405617018f37187"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.8/FileBox_v1.6.8_b20261129.0453.dmg",
+    "size": 13753128,
+    "sha256": "b9aea4903d2ee349f0c52a75a69f8faa4ff7e936d4d4a198ac28650fa7566c69"
   },
   "summary": {
     "zh-Hans": [
       "升级后，有文件的旧「中转」和「收藏」会加入常用目录，文件保留在原处。",
       "旧目录的文件动态历史和排除规则会一起迁移。暂时离线的目录会在后续启动时重试。",
-      "在快捷窗口查看「文件动态」时，拖入文件不会再意外移动到第一个常用目录。"
+      "主窗口、快捷窗口和文件动态统一了空状态和错误提示。窄窗口中的预览提示对齐更准确，加载失败的原因也更容易看清。"
     ],
     "en": [
       "After updating, existing Transit and Favorites folders that contain files appear in Common Folders. Your files stay where they are.",
       "Activity history and exclusion rules move with the old folders. FileBox retries offline folders on a later launch.",
-      "Dropping files while viewing Recent Activity in the quick panel no longer moves them to the first common folder."
+      "Empty states and error messages now share the same layout across the main window, quick panel, and Recent Activity. Empty previews stay aligned in narrow windows, and error details are easier to read."
     ]
   }
 }

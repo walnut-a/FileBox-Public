@@ -1,27 +1,25 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.8",
-  "build": "20261129.0453",
-  "publishedAt": "2026-11-28T20:59:36Z",
+  "version": "1.6.9",
+  "build": "20261129.1537",
+  "publishedAt": "2026-11-29T07:43:47Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.8",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.9",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.8/FileBox_v1.6.8_b20261129.0453.dmg",
-    "size": 13753128,
-    "sha256": "b9aea4903d2ee349f0c52a75a69f8faa4ff7e936d4d4a198ac28650fa7566c69"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.9/FileBox_v1.6.9_b20261129.1537.dmg",
+    "size": 13782698,
+    "sha256": "cdfaa8a474c2bcbe5d24e5459ff63835c1b2d0f0b93cff4093c2ac3e98bee015"
   },
   "summary": {
     "zh-Hans": [
-      "升级后，有文件的旧「中转」和「收藏」会加入常用目录，文件保留在原处。",
-      "旧目录的文件动态历史和排除规则会一起迁移。暂时离线的目录会在后续启动时重试。",
-      "主窗口、快捷窗口和文件动态统一了空状态和错误提示。窄窗口中的预览提示对齐更准确，加载失败的原因也更容易看清。"
+      "空目录和预览栏采用细线图标与更简短的说明，两栏标题在窄窗口里也能对齐。",
+      "预览栏用键帽提示上下键切换文件、空格键打开独立预览。"
     ],
     "en": [
-      "After updating, existing Transit and Favorites folders that contain files appear in Common Folders. Your files stay where they are.",
-      "Activity history and exclusion rules move with the old folders. FileBox retries offline folders on a later launch.",
-      "Empty states and error messages now share the same layout across the main window, quick panel, and Recent Activity. Empty previews stay aligned in narrow windows, and error details are easier to read."
+      "Empty folders and the preview pane now use line icons and shorter instructions. Headings stay aligned in narrow windows.",
+      "Key hints in the preview pane show how to browse with the arrow keys and open a separate preview with Space."
     ]
   }
 }

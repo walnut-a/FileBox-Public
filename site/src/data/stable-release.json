@@ -1,25 +1,23 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.9",
-  "build": "20261129.1537",
-  "publishedAt": "2026-11-29T07:43:47Z",
+  "version": "1.6.10",
+  "build": "20261130.0158",
+  "publishedAt": "2026-11-29T18:07:28Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.9",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.10",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.9/FileBox_v1.6.9_b20261129.1537.dmg",
-    "size": 13782698,
-    "sha256": "cdfaa8a474c2bcbe5d24e5459ff63835c1b2d0f0b93cff4093c2ac3e98bee015"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.10/FileBox_v1.6.10_b20261130.0158.dmg",
+    "size": 13782423,
+    "sha256": "e350803ae3bb2d9fd0f8576294e3134f76bb769e6b9ca90dd356df2f90278363"
   },
   "summary": {
     "zh-Hans": [
-      "空目录和预览栏采用细线图标与更简短的说明，两栏标题在窄窗口里也能对齐。",
-      "预览栏用键帽提示上下键切换文件、空格键打开独立预览。"
+      "未置顶的独立预览现在可以被其他窗口盖住。从快捷窗口打开预览或手动取消置顶时都会恢复普通窗口层级。"
     ],
     "en": [
-      "Empty folders and the preview pane now use line icons and shorter instructions. Headings stay aligned in narrow windows.",
-      "Key hints in the preview pane show how to browse with the arrow keys and open a separate preview with Space."
+      "Other windows can now cover an unpinned preview, including when you open it from the quick panel or turn off Always on Top."
     ]
   }
 }

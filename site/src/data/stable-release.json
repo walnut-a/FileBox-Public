@@ -1,23 +1,25 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.10",
-  "build": "20261130.0158",
-  "publishedAt": "2026-11-29T18:07:28Z",
+  "version": "1.6.11",
+  "build": "20261130.1310",
+  "publishedAt": "2026-11-30T05:13:51Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.10",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.11",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.10/FileBox_v1.6.10_b20261130.0158.dmg",
-    "size": 13782423,
-    "sha256": "e350803ae3bb2d9fd0f8576294e3134f76bb769e6b9ca90dd356df2f90278363"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.11/FileBox_v1.6.11_b20261130.1310.dmg",
+    "size": 13784716,
+    "sha256": "d65156bf8bebab1ab0d0f72402ce0420517d06d468bb23139161b204f61cdd5d"
   },
   "summary": {
     "zh-Hans": [
-      "未置顶的独立预览现在可以被其他窗口盖住。从快捷窗口打开预览或手动取消置顶时都会恢复普通窗口层级。"
+      "主窗口预览栏和独立预览窗都支持缩放、拖动图片。按 ⌘0 可恢复适应窗口并居中。",
+      "修复连点标题栏按钮时意外缩放窗口的问题，菜单边缘也能正常点击。"
     ],
     "en": [
-      "Other windows can now cover an unpinned preview, including when you open it from the quick panel or turn off Always on Top."
+      "Zoom and drag images in the main preview pane and in separate preview windows. Press ⌘0 to fit and center the image.",
+      "Repeated clicks on title bar controls no longer resize the window. Menu buttons also respond along their edges."
     ]
   }
 }

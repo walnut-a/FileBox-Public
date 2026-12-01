@@ -1,25 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.11",
-  "build": "20261130.1310",
-  "publishedAt": "2026-11-30T05:13:51Z",
+  "version": "1.6.12",
+  "build": "20261201.1326",
+  "publishedAt": "2026-12-01T05:40:27Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.11",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.12",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.11/FileBox_v1.6.11_b20261130.1310.dmg",
-    "size": 13784716,
-    "sha256": "d65156bf8bebab1ab0d0f72402ce0420517d06d468bb23139161b204f61cdd5d"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.12/FileBox_v1.6.12_b20261201.1326.dmg",
+    "size": 13784984,
+    "sha256": "3d15d213e154fbf728332013864172f40e6942d94e363066be0e75772c749766"
   },
   "summary": {
     "zh-Hans": [
-      "主窗口预览栏和独立预览窗都支持缩放、拖动图片。按 ⌘0 可恢复适应窗口并居中。",
-      "修复连点标题栏按钮时意外缩放窗口的问题，菜单边缘也能正常点击。"
+      "3D 预览默认隐藏网格。拖动可自由旋转模型，灯光随视角转动，点击「重置视角」可恢复初始视图。",
+      "快捷窗口的文件动态按时间显示最近 100 个可用文件，修复同一目录只显示前 3 个文件的问题。",
+      "修复预览栏和独立预览窗的「更多」按钮图标重叠。"
     ],
     "en": [
-      "Zoom and drag images in the main preview pane and in separate preview windows. Press ⌘0 to fit and center the image.",
-      "Repeated clicks on title bar controls no longer resize the window. Menu buttons also respond along their edges."
+      "3D previews open without a grid. Drag to rotate the model freely with view-relative lighting, or click Reset View to return to the initial view.",
+      "The quick panel now shows the 100 most recent available files in chronological order, including files beyond the first three in each folder.",
+      "Fixed the overlapping More menu icon in the preview pane and separate preview windows."
     ]
   }
 }

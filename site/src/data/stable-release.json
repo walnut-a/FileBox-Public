@@ -1,27 +1,23 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.12",
-  "build": "20261201.1326",
-  "publishedAt": "2026-12-01T05:40:27Z",
+  "version": "1.6.13",
+  "build": "20261201.1353",
+  "publishedAt": "2026-12-01T06:00:37Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.12",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.13",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.12/FileBox_v1.6.12_b20261201.1326.dmg",
-    "size": 13784984,
-    "sha256": "3d15d213e154fbf728332013864172f40e6942d94e363066be0e75772c749766"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.13/FileBox_v1.6.13_b20261201.1353.dmg",
+    "size": 13792815,
+    "sha256": "c6dc0536582cc3e91bd516f7c3b9e0450f9ef0c9851e3c46c29034d271d3f42a"
   },
   "summary": {
     "zh-Hans": [
-      "3D 预览默认隐藏网格。拖动可自由旋转模型，灯光随视角转动，点击「重置视角」可恢复初始视图。",
-      "快捷窗口的文件动态按时间显示最近 100 个可用文件，修复同一目录只显示前 3 个文件的问题。",
-      "修复预览栏和独立预览窗的「更多」按钮图标重叠。"
+      "主窗口预览栏和独立预览窗的「更多」按钮已恢复悬停高亮，指针移开后恢复原样。"
     ],
     "en": [
-      "3D previews open without a grid. Drag to rotate the model freely with view-relative lighting, or click Reset View to return to the initial view.",
-      "The quick panel now shows the 100 most recent available files in chronological order, including files beyond the first three in each folder.",
-      "Fixed the overlapping More menu icon in the preview pane and separate preview windows."
+      "The More button in the preview pane and in separate preview windows highlights on hover again and returns to normal when the pointer leaves."
     ]
   }
 }

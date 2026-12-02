@@ -11,14 +11,14 @@ const heroImagePath = path.join(
   "site",
   "public",
   "images",
-  "filebox-main-window-hero-20261122.png"
+  "filebox-demo-main.png"
 );
 const quickPanelImagePath = path.join(
   repoRoot,
   "site",
   "public",
   "images",
-  "filebox-quick-window-20261122.png"
+  "filebox-demo-quick.png"
 );
 
 test("website hero uses the latest screenshot without cropping it on mobile", () => {
@@ -27,8 +27,8 @@ test("website hero uses the latest screenshot without cropping it on mobile", ()
   const mobileStyles = styles.slice(styles.indexOf("@media (max-width: 620px)"));
   const windowCardImgStyles = styles.match(/\.window-card img\s*{[^}]*}/s)?.[0] ?? "";
 
-  assert.match(appSource, /filebox-main-window-hero-20261122\.png/);
-  assert.match(appSource, /filebox-quick-window-20261122\.png/);
+  assert.match(appSource, /filebox-demo-main\.png/);
+  assert.match(appSource, /filebox-demo-quick\.png/);
   assert.ok(fs.existsSync(heroImagePath));
   assert.ok(fs.existsSync(quickPanelImagePath));
   assert.match(windowCardImgStyles, /clip-path:\s*inset\(2px round 20px\);/);
@@ -36,4 +36,17 @@ test("website hero uses the latest screenshot without cropping it on mobile", ()
   assert.match(mobileStyles, /\.window-card img\s*{[^}]*height:\s*auto;/s);
   assert.match(mobileStyles, /\.window-card img\s*{[^}]*object-fit:\s*contain;/s);
   assert.doesNotMatch(mobileStyles, /\.window-card img\s*{[^}]*object-fit:\s*cover;/s);
+});
+
+test("published window images are the three Figma demos", () => {
+  const imageDir = path.dirname(heroImagePath);
+  const productImages = fs.readdirSync(imageDir).filter(name =>
+    /^filebox-(demo-|main-window|quick-window|settings-cli)/.test(name)
+  );
+  assert.deepEqual(productImages.sort(), [
+    "filebox-demo-activity.png", "filebox-demo-main.png", "filebox-demo-quick.png"
+  ]);
+  const html = fs.readFileSync(path.join(repoRoot, "site", "index.html"), "utf8");
+  assert.match(html, /property="og:image"[^>]+filebox-demo-main\.png/);
+  assert.match(html, /name="twitter:image"[^>]+filebox-demo-main\.png/);
 });

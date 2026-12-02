@@ -1,6 +1,6 @@
 # FileBox
 
-FileBox 是一个 macOS 本地文件快捷访问工具，适合快速打开常用目录、整理下载文件、使用快捷窗口处理临时文件，并通过文件动态关注重点目录里的变化。
+FileBox 是一个本地优先的原生 macOS 文件工作台，把常用目录、快捷窗口、实时文件动态、多格式增强预览与面向 AI Agent 的只读 CLI 收拢在一处，让你少切 Finder 窗口，更快找到和查看本机文件。
 
 这个公开仓库用于发布 FileBox 安装包、维护公开官网和 CLI 文档。FileBox App 主体源码不在这个仓库中。
 
@@ -8,13 +8,54 @@ FileBox 是一个 macOS 本地文件快捷访问工具，适合快速打开常�
 
 ## 下载与安装
 
-**下载软件**：[前往 Releases](https://github.com/walnut-a/FileBox-Public/releases) 下载最新版本。
+**下载软件**：[前往 Releases](https://github.com/walnut-a/FileBox-Public/releases) 或在 [官网](https://getfilebox.app/#download) 下载最新版本。
 
 **系统要求**：当前安装包适用于 macOS 14.0+ 的 Apple Silicon Mac。
 
-**安装方法**：打开 DMG 文件后，将 FileBox 拖入 Applications 文件夹。
+**安装方法**：打开 DMG 文件后，将 FileBox 拖入 Applications 文件夹。首次打开会通过简洁的三步新手引导帮助你固定常用目录并试用快捷窗口。
 
-FileBox 完全在本地运行。它提供快捷访问、文件动态和路径查询能力，不会主动删除、移动或修改用户文件。
+FileBox 完全在本地运行，无需账号也不上传任何文件数据。
+
+## 核心功能
+
+### 增强预览（3D / 代码 / 文档 / 压缩包）
+
+- **主窗口右侧预览栏（`⇧⌘P`）**与**独立预览窗口（`Space`）**双模式共存，独立窗口支持置顶（Pin）。
+- 原生支持 **3D / CAD 模型**（`STEP` / `IGES` / `BREP` / `STL` / `3MF` / `GLTF` / `OBJ` / `PLY` / `FCStd`）、**Markdown**（渲染 + 目录大纲）、**HTML**、**代码与 CNC G-Code**、**CSV / TSV 表格**、**SRT / VTT 字幕**以及 **ZIP / TAR 压缩包免解压浏览**。
+- 支持可选开启**访达空格接管**，直接在 Finder 中按空格使用 FileBox 增强预览。
+
+### 文件动态
+
+- 按时间线聚合关注目录和项目的近期文件改动，快速找回刚下载、导出或由 AI Agent 写入的文件。
+- 支持**按格式跨目录浏览**（例如一键查看全部 STEP 模型、Markdown 或 PDF）。
+- 自动识别 **Git Worktree 关联工作区**，支持内置屏蔽规则与自定义忽略目录名。
+
+<img src="site/public/images/filebox-demo-main.png" alt="FileBox 主窗口" width="760">
+
+### 常用目录与快捷窗口
+
+- 默认提供「下载」，点击侧栏 `+` 或在主窗口/快捷窗口右键任意文件夹即可固定为常用目录，并自动联动「文件动态」。
+- 全局快捷键（默认 `⌃⌥Space`）呼出轻量**快捷窗口**，支持 `Tab` 切目录、`Space` 独立预览、复制路径、拖拽流转，以及可选的本地**文件夹同步**任务。
+- 完整支持系统浅色（暖纸）与深色（暖炭）双外观，可在应用内检查更新并下载 DMG。通过 SHA-256 校验后，打开安装包即可手动安装。
+
+<img src="site/public/images/filebox-demo-quick.png" alt="FileBox 快捷窗口" width="440">
+
+## CLI
+
+安装 FileBox 后，可以在应用内打开 `设置` -> `通用` -> `命令行工具`，安装只读 FileBox CLI。它在终端里的命令名是 `filebox`。
+
+FileBox CLI 把已经配置好的常用目录和文件动态以结构化方式输出给终端、脚本、Raycast 或 AI Agent。它严格只读，不会删除、移动、重命名或修改你的任何文件。
+
+常用命令：
+
+```bash
+filebox --capabilities --json
+filebox folders --json
+filebox activity --focused --json --limit 20
+filebox activity --focused --path-only --limit 10
+```
+
+更多示例见 [FileBox CLI 使用说明](./docs/agent-cli-and-skill.md)。
 
 ## 这个仓库包含什么
 
@@ -24,50 +65,6 @@ FileBox 完全在本地运行。它提供快捷访问、文件动态和路径查
 | [`site`](./site) | getfilebox.app 官网源码 |
 | [`docs/agent-cli-and-skill.md`](./docs/agent-cli-and-skill.md) | FileBox CLI 使用说明 |
 | [`scripts/check_no_secrets.sh`](./scripts/check_no_secrets.sh) | 公开仓库安全检查脚本 |
-
-## CLI
-
-安装 FileBox 后，可以在应用内打开 `设置` -> `通用` -> `命令行工具`，安装只读 FileBox CLI。它在终端里的命令名是 `filebox`。
-
-FileBox CLI 的作用是把 FileBox 里已经配置好的常用目录和文件动态输出给终端、脚本或 Agent。它只返回路径和元数据，不会删除、移动、重命名或修改文件。
-
-CLI 目前主要提供三类能力：
-
-- 查询常用目录：查看 FileBox 左侧常用目录，以及这些目录是否被文件动态监控。
-- 查询文件动态：读取用户关注目录里的最新文件变化，支持关注后缀和全部动态两种视图。
-- 输出可自动化的数据：支持 JSON 和纯路径输出，方便 Agent、Raycast、Alfred 或脚本继续处理。
-
-常用命令：
-
-```bash
-filebox folders --json
-filebox activity --focused --json --limit 20
-filebox activity --all --json --limit 50
-```
-
-更多示例见 [FileBox CLI 使用说明](./docs/agent-cli-and-skill.md)。
-
-## 核心功能
-
-### 快捷窗口
-
-FileBox 提供一个轻量快捷窗口，可以通过全局快捷键呼出，在不打断当前工作的情况下快速访问常用文件夹。
-
-<img src="https://github.com/walnut-a/FileBox-Public/blob/main/images/filebox-quick-window-20260428.png?raw=true" alt="FileBox 快捷窗口" width="560">
-
-### 常用目录
-
-可以把下载、桌面、项目目录、素材目录等路径加入左侧常用目录，减少反复在 Finder 中查找路径的时间。
-
-![](https://github.com/walnut-a/FileBox-Public/blob/main/images/filebox-main-window-20260428.png?raw=true)
-
-### 文件动态
-
-FileBox 可以关注配置目录中的文件变化，并按目录分组展示最近更新的文件。用户可以通过关注后缀优先查看更重要的文件类型，例如 `md`、`app`、`dmg`、`pdf`。
-
-### 中转与收藏
-
-中转适合临时放置稍后要处理的文件，收藏适合固定常用文件或素材。拖拽行为可以在设置中配置为复制或移动。
 
 ## 维护检查
 

@@ -25,8 +25,10 @@ const cliDocsURL = "https://github.com/walnut-a/FileBox-Public/blob/main/docs/ag
 const releaseURL = "https://github.com/walnut-a/FileBox-Public/releases";
 const releaseNotesURL = stableRelease.releaseNotesURL ?? releaseURL;
 
-const HERO_SCREENSHOT_SRC = "/images/filebox-main-window-hero-20261122.png";
-const QUICK_PANEL_SCREENSHOT_SRC = "/images/filebox-quick-window-20261122.png";
+const HERO_SCREENSHOT_SRC = "/images/filebox-demo-main.png";
+const QUICK_PANEL_SCREENSHOT_SRC = "/images/filebox-demo-quick.png";
+
+const ACTIVITY_SCREENSHOT_SRC = "/images/filebox-demo-activity.png";
 
 type FeatureItem = {
   id: FeatureId;
@@ -34,7 +36,7 @@ type FeatureItem = {
   title: string;
   body: string;
   meta: string;
-  visual: "main" | "quick";
+  visual: "main" | "quick" | "activity";
   caption: string;
 };
 
@@ -63,6 +65,7 @@ type SiteCopy = {
   system: string;
   heroScreenshotAlt: string;
   quickPanelAlt: string;
+  activityAlt: string;
   featuresTitle: string;
   featuresLead: string;
   features: FeatureItem[];
@@ -95,8 +98,9 @@ const copy: Record<Locale, SiteCopy> = {
     secondaryCta: "查看 CLI 文档",
     latest: `v${currentVersion}`,
     system: `macOS ${stableRelease.minimumSystemVersion}+`,
-    heroScreenshotAlt: "FileBox 主窗口界面截图",
-    quickPanelAlt: "FileBox 快捷窗口截图",
+    heroScreenshotAlt: "FileBox 主窗口，项目样例文件夹中选中了 Markdown 设计说明，右侧显示正文",
+    quickPanelAlt: "FileBox 快捷窗口，显示虚构项目的文件列表和键盘提示",
+    activityAlt: "FileBox 文件动态，按目录显示示例项目最近更新的文件",
     featuresTitle: "不替代 Finder，只把最高频的路径缩短一半。",
     featuresLead: "少翻几层目录，少切几个窗口。一切留在本地，文件系统始终是唯一事实。",
     features: [
@@ -106,7 +110,7 @@ const copy: Record<Locale, SiteCopy> = {
         title: "实时文件动态",
         body: "按时间线归拢关注目录和项目的近期产出，也支持按格式跨目录浏览、自动识别 Git Worktree 工作区，并自定义忽略目录名。",
         meta: "时间线 · 按格式 · Worktree · 屏蔽规则",
-        visual: "main",
+        visual: "activity",
         caption: "文件动态 · 支持时间线、按格式跨目录筛选与关联工作区"
       },
       {
@@ -133,8 +137,8 @@ const copy: Record<Locale, SiteCopy> = {
         title: "常用目录与本地同步",
         body: "默认提供「下载」，点击侧栏 + 或右键任意文件夹即可固定为常用目录，自动联动「文件动态」；支持按需配置本地文件夹单向同步。",
         meta: "一键固定 · 自动联动动态 · 本地文件夹同步",
-        visual: "quick",
-        caption: "常用目录 · 侧栏一键固定，同名目录自动显示缩略路径"
+        visual: "main",
+        caption: "常用目录 · 从侧栏打开已固定的项目文件夹"
       }
     ],
     previewTitle: "原生访达看不了的，按空格直接看。",
@@ -243,8 +247,9 @@ const copy: Record<Locale, SiteCopy> = {
     secondaryCta: "Read CLI docs",
     latest: `v${currentVersion}`,
     system: `macOS ${stableRelease.minimumSystemVersion}+`,
-    heroScreenshotAlt: "FileBox main window screenshot",
-    quickPanelAlt: "FileBox quick panel screenshot",
+    heroScreenshotAlt: "FileBox main window showing a sample project with a Markdown brief open in the preview pane",
+    quickPanelAlt: "FileBox Quick Panel with fictional project files and keyboard hints",
+    activityAlt: "File Activity showing recent changes grouped by sample project",
     featuresTitle: "Built alongside Finder to shorten everyday file paths.",
     featuresLead: "Less folder hunting, fewer context switches. Everything stays local-first on your Mac.",
     features: [
@@ -254,7 +259,7 @@ const copy: Record<Locale, SiteCopy> = {
         title: "Live File Activity",
         body: "Gather recent outputs by timeline or browse across folders by file format, with automatic Git Worktree grouping and customizable ignore rules.",
         meta: "Timeline · By Format · Worktrees · Ignore Rules",
-        visual: "main",
+        visual: "activity",
         caption: "File Activity · Timeline, cross-folder format view, and linked Git worktrees"
       },
       {
@@ -281,8 +286,8 @@ const copy: Record<Locale, SiteCopy> = {
         title: "Pinned Folders & Local Sync",
         body: "Downloads is ready out of the box—pin any folder from the sidebar “+” or right-click menu to sync with File Activity, plus optional one-way local folder sync.",
         meta: "One-click pin · Synced with Activity · Folder Sync",
-        visual: "quick",
-        caption: "Common Folders · Instant sidebar pinning with abbreviated paths for duplicates"
+        visual: "main",
+        caption: "Pinned folders · Open a saved project folder from the sidebar"
       }
     ],
     previewTitle: "Inspect what Quick Look skips.",
@@ -537,8 +542,8 @@ export default function App() {
               <img
                 src={HERO_SCREENSHOT_SRC}
                 alt={text.heroScreenshotAlt}
-                width="1024"
-                height="790"
+                width="944"
+                height="560"
                 fetchPriority="high"
               />
             </div>
@@ -557,10 +562,10 @@ export default function App() {
                 className={`window-card${selectedFeature.visual === "quick" ? " quick-panel-card" : ""}`}
               >
                 <img
-                  src={selectedFeature.visual === "quick" ? QUICK_PANEL_SCREENSHOT_SRC : HERO_SCREENSHOT_SRC}
-                  alt={selectedFeature.visual === "quick" ? text.quickPanelAlt : text.heroScreenshotAlt}
-                  width={selectedFeature.visual === "quick" ? 750 : 1024}
-                  height={selectedFeature.visual === "quick" ? 896 : 790}
+                  src={{ main: HERO_SCREENSHOT_SRC, activity: ACTIVITY_SCREENSHOT_SRC, quick: QUICK_PANEL_SCREENSHOT_SRC }[selectedFeature.visual]}
+                  alt={{ main: text.heroScreenshotAlt, activity: text.activityAlt, quick: text.quickPanelAlt }[selectedFeature.visual]}
+                  width={selectedFeature.visual === "quick" ? 360 : 944}
+                  height={selectedFeature.visual === "quick" ? 408 : 560}
                   loading="lazy"
                 />
               </div>

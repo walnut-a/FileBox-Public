@@ -30,7 +30,7 @@ FileBox 完全在本地运行，无需账号也不上传任何文件数据。
 - 支持**按格式跨目录浏览**（例如一键查看全部 STEP 模型、Markdown 或 PDF）。
 - 自动识别 **Git Worktree 关联工作区**，支持内置屏蔽规则与自定义忽略目录名。
 
-<img src="https://github.com/walnut-a/FileBox-Public/blob/main/images/filebox-main-window-hero-20260509.png?raw=true" alt="FileBox 主窗口" width="760">
+<img src="site/public/images/filebox-demo-main.png" alt="FileBox 主窗口" width="760">
 
 ### 常用目录与快捷窗口
 
@@ -38,7 +38,7 @@ FileBox 完全在本地运行，无需账号也不上传任何文件数据。
 - 全局快捷键（默认 `⌃⌥Space`）呼出轻量**快捷窗口**，支持 `Tab` 切目录、`Space` 独立预览、复制路径、拖拽流转，以及可选的本地**文件夹同步**任务。
 - 完整支持系统浅色（暖纸）与深色（暖炭）双外观，内置应用内静默更新与 SHA-256 完整性校验。
 
-<img src="https://github.com/walnut-a/FileBox-Public/blob/main/images/filebox-quick-window-20260428.png?raw=true" alt="FileBox 快捷窗口" width="440">
+<img src="site/public/images/filebox-demo-quick.png" alt="FileBox 快捷窗口" width="440">
 
 ## CLI
 

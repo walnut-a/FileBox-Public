@@ -79,6 +79,7 @@ type SiteCopy = {
   cliExamples: CliExample[];
   copyCommand: string;
   copied: string;
+  copyFailed: string;
   downloadTitle: string;
   downloadLead: string;
   downloadButton: string;
@@ -86,6 +87,29 @@ type SiteCopy = {
   releaseLink: string;
   footer: string;
 };
+
+const foldersOutput = JSON.stringify({
+  schemaVersion: 1,
+  generatedAt: "2026-12-02T10:42:00Z",
+  folders: [{
+    id: "builtin-downloads",
+    name: "Downloads",
+    path: "/Users/alex/Downloads",
+    source: "common",
+    monitoredByRecentActivity: true,
+    exists: true
+  }]
+}, null, 2);
+
+const capabilitiesOutput = JSON.stringify({
+  tool: "filebox",
+  version: currentVersion,
+  schemaVersion: 1,
+  commands: ["folders", "activity"],
+  activityModes: ["focused", "all"],
+  supportsCreatorFilter: true,
+  readOnly: true
+}, null, 2);
 
 const copy: Record<Locale, SiteCopy> = {
   zh: {
@@ -210,28 +234,20 @@ const copy: Record<Locale, SiteCopy> = {
         id: "folders",
         label: "常用目录",
         command: "filebox folders --json",
-        output: `{
-  "folders": [
-    { "name": "Downloads", "path": "/Users/alex/Downloads", "monitored": true },
-    { "name": "GitHub", "path": "/Users/alex/GitHub", "monitored": true }
-  ]
-}`
+        output: foldersOutput
       },
       {
         id: "capabilities",
         label: "能力探针",
         command: "filebox --capabilities --json",
-        output: `{
-  "cli": "filebox",
-  "readOnly": true,
-  "commands": ["folders", "activity"]
-}`
+        output: capabilitiesOutput
       }
     ],
     copyCommand: "复制命令",
     copied: "已复制",
+    copyFailed: "复制失败",
     downloadTitle: "开启更安静的文件工作台",
-    downloadLead: "下载最新 DMG，拖进 Applications 即可开始使用。支持浅/深色外观与应用内静默更新。",
+    downloadLead: "下载最新 DMG，拖进 Applications 即可开始使用。后续可在应用内检查更新、下载并校验安装包，再手动安装。",
     downloadButton: assetSizeMB ? `立即下载 (${assetSizeMB})` : "立即下载",
     releaseHighlightsTitle: `v${currentVersion} 更新亮点`,
     releaseLink: "更新日志与历史版本",
@@ -359,28 +375,20 @@ const copy: Record<Locale, SiteCopy> = {
         id: "folders",
         label: "Folders",
         command: "filebox folders --json",
-        output: `{
-  "folders": [
-    { "name": "Downloads", "path": "/Users/alex/Downloads", "monitored": true },
-    { "name": "GitHub", "path": "/Users/alex/GitHub", "monitored": true }
-  ]
-}`
+        output: foldersOutput
       },
       {
         id: "capabilities",
         label: "Capabilities",
         command: "filebox --capabilities --json",
-        output: `{
-  "cli": "filebox",
-  "readOnly": true,
-  "commands": ["folders", "activity"]
-}`
+        output: capabilitiesOutput
       }
     ],
     copyCommand: "Copy",
     copied: "Copied",
+    copyFailed: "Copy failed",
     downloadTitle: "Start with a quieter file workbench",
-    downloadLead: "Download the latest DMG and drag FileBox into Applications. Light & dark native appearances with silent updates.",
+    downloadLead: "Download the latest DMG and drag FileBox into Applications. For updates, FileBox can check for a new version, download the DMG, and verify it. Open the DMG to install the update.",
     downloadButton: assetSizeMB ? `Download DMG (${assetSizeMB})` : "Download DMG",
     releaseHighlightsTitle: `What's new in v${currentVersion}`,
     releaseLink: "Release notes & history",
@@ -404,13 +412,56 @@ function getInitialTheme(): Theme {
   return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+async function copyCommand(command: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(command);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = command;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    const previousFocus = document.activeElement;
+    document.body.appendChild(textarea);
+    try {
+      textarea.select();
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      textarea.remove();
+      if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+    }
+  }
+}
+
+function CopyCommandButton({ command, text }: { command: string; text: SiteCopy }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  useEffect(() => {
+    if (status === "idle") return;
+    const timer = window.setTimeout(() => setStatus("idle"), 1800);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  const label = { idle: text.copyCommand, copied: text.copied, failed: text.copyFailed }[status];
+  return (
+    <button
+      type="button"
+      className={`copy-button${status === "copied" ? " is-copied" : ""}`}
+      onClick={async () => setStatus(await copyCommand(command) ? "copied" : "failed")}
+    >
+      {status === "copied" ? <Check aria-hidden="true" size={14} /> : <Copy aria-hidden="true" size={14} />}
+      <span aria-live="polite">{label}</span>
+    </button>
+  );
+}
+
 export default function App() {
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [activeFeature, setActiveFeature] = useState<FeatureId>("quickPanel");
   const [activeFormatFilter, setActiveFormatFilter] = useState<FormatCategoryId>("all");
   const [activeCliExample, setActiveCliExample] = useState<CliExampleId>("activity");
-  const [copied, setCopied] = useState(false);
 
   const text = copy[locale];
   const releaseSummary = locale === "zh" ? stableRelease.summary["zh-Hans"] : stableRelease.summary.en;
@@ -434,29 +485,6 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     window.localStorage.setItem("filebox-site-theme", theme);
   }, [theme]);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 1800);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const handleCopyCommand = async () => {
-    try {
-      await navigator.clipboard.writeText(currentCli.command);
-      setCopied(true);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = currentCli.command;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-      setCopied(true);
-    }
-  };
 
   return (
     <div className="site-shell">
@@ -664,10 +692,7 @@ export default function App() {
                   role="tab"
                   aria-selected={activeCliExample === example.id}
                   className={`editorial-tab${activeCliExample === example.id ? " is-active" : ""}`}
-                  onClick={() => {
-                    setActiveCliExample(example.id);
-                    setCopied(false);
-                  }}
+                  onClick={() => setActiveCliExample(example.id)}
                 >
                   {example.label}
                 </button>
@@ -683,15 +708,7 @@ export default function App() {
                 <span />
               </div>
               <code>{currentCli.command}</code>
-              <button
-                type="button"
-                className={`copy-button${copied ? " is-copied" : ""}`}
-                onClick={handleCopyCommand}
-                aria-label={copied ? text.copied : text.copyCommand}
-              >
-                {copied ? <Check aria-hidden="true" size={14} /> : <Copy aria-hidden="true" size={14} />}
-                <span>{copied ? text.copied : text.copyCommand}</span>
-              </button>
+              <CopyCommandButton key={currentCli.id} command={currentCli.command} text={text} />
             </div>
             <pre className="cli-output" aria-label="Example CLI output">
               <code>{currentCli.output}</code>

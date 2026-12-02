@@ -5,20 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="FileBox 是一个 macOS 本地文件快捷访问工具，帮助你快速打开常用目录、查看文件动态，并通过 CLI 把文件路径交给 Agent。"
+      content="FileBox 是原生 macOS 本地文件工作台：聚合常用目录、追踪文件动态、按空格直看 3D/CAD、Markdown、代码与压缩包，并提供面向 AI Agent 的只读 CLI。"
     />
-    <meta name="theme-color" content="#eee8de" />
-    <meta property="og:title" content="FileBox - 更安静的 Mac 文件工作区" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f3ef" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#242321" />
+    <meta property="og:title" content="FileBox — 原生 macOS 本地文件工作台" />
     <meta
       property="og:description"
-      content="常用目录、快捷窗口、文件动态和只读 CLI，全部留在本地。"
+      content="常用目录、快捷窗口、文件动态、增强预览（3D / 代码 / Markdown / ZIP）与只读 CLI，全部本地运行。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://getfilebox.app/" />
+    <meta property="og:image" content="https://getfilebox.app/images/filebox-main-window-hero-20261122.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FileBox — 原生 macOS 本地文件工作台" />
+    <meta
+      name="twitter:description"
+      content="聚合常用目录、实时文件动态、空格直看 3D/代码/Markdown/ZIP，以及面向 Agent 的只读 CLI。"
+    />
+    <meta name="twitter:image" content="https://getfilebox.app/images/filebox-main-window-hero-20261122.png" />
     <link rel="canonical" href="https://getfilebox.app/" />
     <link rel="icon" href="/images/filebox-app-icon-20260425.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/filebox-app-icon-20260425.png" />
-    <title>FileBox - 更安静的 Mac 文件工作区</title>
+    <title>FileBox — 原生 macOS 本地文件工作台</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("filebox-site-theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved === "light" || saved === "dark" ? saved : prefersDark ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch (_) {}
+      })();
+    </script>
     <!-- cloudflare-web-analytics -->
   </head>
   <body>

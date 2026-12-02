@@ -3,18 +3,18 @@ import {
   ArrowDownToLine,
   Check,
   Copy,
+  Moon,
+  Sun,
   TerminalSquare
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import stableRelease from "./data/stable-release.json";
 
 type Locale = "zh" | "en";
-
-type Feature = {
-  label: string;
-  title: string;
-  body: string;
-};
+type Theme = "light" | "dark";
+type FeatureId = "activity" | "preview" | "quickPanel" | "folders";
+type FormatCategoryId = "all" | "cad" | "docs" | "code" | "archive";
+type CliExampleId = "activity" | "folders" | "capabilities";
 
 const currentVersion = stableRelease.version;
 const directDownloadURL = stableRelease.asset?.url ?? "https://github.com/walnut-a/FileBox-Public/releases/latest";
@@ -25,208 +25,410 @@ const cliDocsURL = "https://github.com/walnut-a/FileBox-Public/blob/main/docs/ag
 const releaseURL = "https://github.com/walnut-a/FileBox-Public/releases";
 const releaseNotesURL = stableRelease.releaseNotesURL ?? releaseURL;
 
-const cliCommand = "filebox activity --focused --path-only --limit 2";
-const cliSampleOutput = `/Users/alex/Downloads/DESIGN.md
-/Users/alex/Downloads/bracket-v2.step`;
+const HERO_SCREENSHOT_SRC = "/images/filebox-main-window-hero-20261122.png";
+const QUICK_PANEL_SCREENSHOT_SRC = "/images/filebox-quick-window-20261122.png";
 
-const copy: Record<
-  Locale,
-  {
-    nav: string[];
-    langLabel: string;
-    eyebrow: string;
-    heroTitle: string;
-    heroLead: string;
-    primaryCta: string;
-    secondaryCta: string;
-    latest: string;
-    system: string;
-    screenshotAlt: string;
-    quickPanelAlt: string;
-    quickPanelCaption: string;
-    valueEyebrow: string;
-    valueTitle: string;
-    valueLead: string;
-    features: Feature[];
-    workflowEyebrow: string;
-    workflowTitle: string;
-    workflowLead: string;
-    workflow: Feature[];
-    cliEyebrow: string;
-    cliTitle: string;
-    cliLead: string;
-    copyCommand: string;
-    copied: string;
-    downloadTitle: string;
-    downloadLead: string;
-    downloadButton: string;
-    releaseHighlightsTitle: string;
-    releaseLink: string;
-    footer: string;
-  }
-> = {
+type FeatureItem = {
+  id: FeatureId;
+  index: string;
+  title: string;
+  body: string;
+  meta: string;
+  visual: "main" | "quick";
+  caption: string;
+};
+
+type FormatRow = {
+  id: Exclude<FormatCategoryId, "all">;
+  label: string;
+  summary: string;
+  formats: string[];
+};
+
+type CliExample = {
+  id: CliExampleId;
+  label: string;
+  command: string;
+  output: string;
+};
+
+type SiteCopy = {
+  langLabel: string;
+  themeToDark: string;
+  themeToLight: string;
+  heroLead: string;
+  primaryCta: string;
+  secondaryCta: string;
+  latest: string;
+  system: string;
+  heroScreenshotAlt: string;
+  quickPanelAlt: string;
+  featuresTitle: string;
+  featuresLead: string;
+  features: FeatureItem[];
+  previewTitle: string;
+  previewLead: string;
+  formatFilters: { id: FormatCategoryId; label: string }[];
+  formatRows: FormatRow[];
+  previewModes: { keys: string[]; title: string; body: string }[];
+  cliTitle: string;
+  cliLead: string;
+  cliExamples: CliExample[];
+  copyCommand: string;
+  copied: string;
+  downloadTitle: string;
+  downloadLead: string;
+  downloadButton: string;
+  releaseHighlightsTitle: string;
+  releaseLink: string;
+  footer: string;
+};
+
+const copy: Record<Locale, SiteCopy> = {
   zh: {
-    nav: ["功能", "工作流", "CLI", "下载"],
     langLabel: "语言",
-    eyebrow: "macOS 本地文件工作区",
-    heroTitle: "少翻几层目录，快一点进入工作",
-    heroLead: "FileBox 把常用目录、全键盘快捷窗口与实时文件动态收拢在一处，让日常找文件和 Agent 产出定位都更顺手。",
+    themeToDark: "切换到深色外观",
+    themeToLight: "切换到浅色外观",
+    heroLead:
+      "专为在 Mac 上高频产出文件的人打造：刚下载的素材、项目近期变化和 Agent 刚写好的文档一触即达，连原生访达看不了的 3D 模型与代码也能按空格直看。",
     primaryCta: "下载 macOS 版",
     secondaryCta: "查看 CLI 文档",
     latest: `v${currentVersion}`,
     system: `macOS ${stableRelease.minimumSystemVersion}+`,
-    screenshotAlt: "FileBox 新版纸面主窗口截图",
+    heroScreenshotAlt: "FileBox 主窗口界面截图",
     quickPanelAlt: "FileBox 快捷窗口截图",
-    quickPanelCaption: "快捷窗口 · Tab 切目录 · Space 空格预览",
-    valueEyebrow: "核心能力",
-    valueTitle: "为高频文件夹做得更快一点。",
-    valueLead: "FileBox 不替代 Finder，只把每天都会打开的目录、刚生成的文件和临时中转变得触手可及。",
+    featuresTitle: "不替代 Finder，只把最高频的路径缩短一半。",
+    featuresLead: "少翻几层目录，少切几个窗口。一切留在本地，文件系统始终是唯一事实。",
     features: [
       {
-        label: "01",
-        title: "常用目录与中转箱",
-        body: "把高频文件夹固定在轻量纸面侧栏，支持拖拽到菜单栏直接入中转，减少桌面杂乱。"
-      },
-      {
-        label: "02",
-        title: "全键盘快捷窗口",
-        body: "全局快捷键呼出小窗口，Tab 切目录、Space 空格预览、回车直开，有新动态时一键直达。"
-      },
-      {
-        label: "03",
+        id: "activity",
+        index: "01",
         title: "实时文件动态",
-        body: "按项目目录或文件格式聚合最新变更，Agent 刚生成的文件打开就能找到。"
-      }
-    ],
-    workflowEyebrow: "工作流",
-    workflowTitle: "界面处理文件，CLI 交给 Agent。",
-    workflowLead: "一切保持本地优先。CLI 只读输出路径和文件动态，不替你修改任何文件。",
-    workflow: [
-      {
-        label: "浏览",
-        title: "在纸面工作区处理日常文件",
-        body: "打开常用目录、快速预览、拖拽中转，并在终端里一键定位目录。"
+        body: "按时间线归拢关注目录和项目的近期产出，也支持按格式跨目录浏览、自动识别 Git Worktree 工作区，并自定义忽略目录名。",
+        meta: "时间线 · 按格式 · Worktree · 屏蔽规则",
+        visual: "main",
+        caption: "文件动态 · 支持时间线、按格式跨目录筛选与关联工作区"
       },
       {
-        label: "聚焦",
-        title: "按格式和目录过滤噪音",
-        body: "跨目录筛选 md、pdf、step、dmg 等关注格式，跳过构建产物和无关缓存。"
+        id: "preview",
+        index: "02",
+        title: "多格式增强预览",
+        body: "按空格免装软件直看 3D CAD、渲染 Markdown、代码、HTML、CSV 与 ZIP 压缩包。支持主窗口右侧预览栏与可置顶独立窗，可选开启访达空格接管。",
+        meta: "Space 独立窗 · ⇧⌘P 右侧分栏 · 可选访达接管",
+        visual: "main",
+        caption: "增强预览 · 独立窗口与主窗口右侧分栏双模式共存"
       },
       {
-        label: "协作",
-        title: "把准确路径交给 Agent",
-        body: "输出结构化 JSON 或纯路径列表，让编程 Agent 直接读取最新文件继续工作。"
+        id: "quickPanel",
+        index: "03",
+        title: "全键盘快捷窗口",
+        body: "按下全局快捷键随时呼出悬浮面板，不打断当前工作。Tab 切目录、Space 空格预览、回车直开或一键复制路径，拖拽流转一步到位。",
+        meta: "⌃⌥Space 全局呼出 · Tab 切目录 · 记住宽高位置",
+        visual: "quick",
+        caption: "快捷窗口 · Tab 切目录 · Space 空格预览 · ↵ 直接打开"
+      },
+      {
+        id: "folders",
+        index: "04",
+        title: "常用目录与本地同步",
+        body: "默认提供「下载」，点击侧栏 + 或右键任意文件夹即可固定为常用目录，自动联动「文件动态」；支持按需配置本地文件夹单向同步。",
+        meta: "一键固定 · 自动联动动态 · 本地文件夹同步",
+        visual: "quick",
+        caption: "常用目录 · 侧栏一键固定，同名目录自动显示缩略路径"
       }
     ],
-    cliEyebrow: "FileBox CLI",
-    cliTitle: "给 Agent 的只读入口",
-    cliLead: "在 FileBox 设置中安装命令行工具，终端和 AI 助手就可以查询最近的文件。",
+    previewTitle: "原生访达看不了的，按空格直接看。",
+    previewLead:
+      "内置多引擎原生预览路由，专为工业设计、硬件工程与软件开发高频格式打造，每种格式都可在设置中独立开关。",
+    formatFilters: [
+      { id: "all", label: "全部" },
+      { id: "cad", label: "3D & CAD" },
+      { id: "docs", label: "文档与表格" },
+      { id: "code", label: "代码与工程" },
+      { id: "archive", label: "压缩包" }
+    ],
+    formatRows: [
+      {
+        id: "cad",
+        label: "3D & CAD",
+        summary: "交互式旋转缩放与二进制网格缓存，无需启动重型 CAD 软件即可查件。",
+        formats: ["STEP / STP", "IGES / IGS", "BREP", "STL", "3MF", "GLTF / GLB", "OBJ", "PLY", "FCStd"]
+      },
+      {
+        id: "docs",
+        label: "文档与表格",
+        summary: "Markdown 渲染与目录大纲、HTML 预览/源码切换、原生 CSV 表格与字幕预览。",
+        formats: ["Markdown", "HTML", "CSV / TSV", "SRT / VTT", "PDF", "图片 / 音视频"]
+      },
+      {
+        id: "code",
+        label: "代码与工程",
+        summary: "清晰等宽排版与语法高亮，同时支持常见数控 CNC G-Code 文件检查。",
+        formats: ["Swift", "TypeScript", "Python", "Rust / Go", "JSON / YAML", "Shell", "CNC G-Code"]
+      },
+      {
+        id: "archive",
+        label: "压缩包",
+        summary: "无需解压污染目录，按空格直接浏览包内层级结构与各文件大小。",
+        formats: ["ZIP", "TAR", "TGZ / TAR.GZ"]
+      }
+    ],
+    previewModes: [
+      {
+        keys: ["Space"],
+        title: "独立窗口预览",
+        body: "主窗口、快捷窗口与文件动态通用，支持窗口置顶（Pin）。"
+      },
+      {
+        keys: ["⇧", "⌘", "P"],
+        title: "主窗口右侧分栏",
+        body: "与文件列表共享同一工作板，方向键切换条目实时联动。"
+      },
+      {
+        keys: ["Finder"],
+        title: "可选访达空格接管",
+        body: "在设置开启后，直接选中 Finder 里的 STEP 或 Markdown 按空格即可直看。"
+      }
+    ],
+    cliTitle: "给终端与 AI Agent 的只读入口。",
+    cliLead:
+      "在「设置 → 通用 → 命令行工具」中安装 filebox CLI。它严格只读，只返回路径和文件动态，绝不删除、移动或修改你的任何文件。",
+    cliExamples: [
+      {
+        id: "activity",
+        label: "关注动态",
+        command: "filebox activity --focused --path-only --limit 3",
+        output: `/Users/alex/Downloads/bracket-v2.step
+/Users/alex/Projects/filebox/DESIGN.md
+/Users/alex/Downloads/release-notes.pdf`
+      },
+      {
+        id: "folders",
+        label: "常用目录",
+        command: "filebox folders --json",
+        output: `{
+  "folders": [
+    { "name": "Downloads", "path": "/Users/alex/Downloads", "monitored": true },
+    { "name": "GitHub", "path": "/Users/alex/GitHub", "monitored": true }
+  ]
+}`
+      },
+      {
+        id: "capabilities",
+        label: "能力探针",
+        command: "filebox --capabilities --json",
+        output: `{
+  "cli": "filebox",
+  "readOnly": true,
+  "commands": ["folders", "activity"]
+}`
+      }
+    ],
     copyCommand: "复制命令",
     copied: "已复制",
-    downloadTitle: "开启更安静的文件工作区",
-    downloadLead: "下载安装包，拖进 Applications 文件夹即可开始使用。",
+    downloadTitle: "开启更安静的文件工作台",
+    downloadLead: "下载最新 DMG，拖进 Applications 即可开始使用。支持浅/深色外观与应用内静默更新。",
     downloadButton: assetSizeMB ? `立即下载 (${assetSizeMB})` : "立即下载",
     releaseHighlightsTitle: `v${currentVersion} 更新亮点`,
     releaseLink: "更新日志与历史版本",
-    footer: "FileBox 是一个本地优先的 macOS 文件快捷访问工具。"
+    footer: "FileBox 是一个本地优先的原生 macOS 文件工作台。"
   },
   en: {
-    nav: ["Features", "Workflow", "CLI", "Download"],
     langLabel: "Language",
-    eyebrow: "Local-first macOS Workspace",
-    heroTitle: "Less folder hunting, faster work",
-    heroLead: "FileBox brings favorite folders, a keyboard-first quick panel, and live file activity into one quiet Mac workspace.",
+    themeToDark: "Switch to dark appearance",
+    themeToLight: "Switch to light appearance",
+    heroLead:
+      "Built for people who produce files all day on Mac: reach fresh downloads, project changes, and Agent outputs in one stroke—and preview 3D models and code Quick Look leaves behind.",
     primaryCta: "Download for macOS",
     secondaryCta: "Read CLI docs",
     latest: `v${currentVersion}`,
     system: `macOS ${stableRelease.minimumSystemVersion}+`,
-    screenshotAlt: "FileBox main window screenshot",
+    heroScreenshotAlt: "FileBox main window screenshot",
     quickPanelAlt: "FileBox quick panel screenshot",
-    quickPanelCaption: "Quick Panel · Tab to switch · Space to preview",
-    valueEyebrow: "Core",
-    valueTitle: "A faster lane for the folders you use most.",
-    valueLead: "FileBox does not replace Finder. It simply keeps daily folders, fresh outputs, and staging files within immediate reach.",
+    featuresTitle: "Built alongside Finder to shorten everyday file paths.",
+    featuresLead: "Less folder hunting, fewer context switches. Everything stays local-first on your Mac.",
     features: [
       {
-        label: "01",
-        title: "Favorite folders & Transit",
-        body: "Pin daily folders in a calm sidebar and drop files onto the menu bar icon to stage them cleanly."
+        id: "activity",
+        index: "01",
+        title: "Live File Activity",
+        body: "Gather recent outputs by timeline or browse across folders by file format, with automatic Git Worktree grouping and customizable ignore rules.",
+        meta: "Timeline · By Format · Worktrees · Ignore Rules",
+        visual: "main",
+        caption: "File Activity · Timeline, cross-folder format view, and linked Git worktrees"
       },
       {
-        label: "02",
-        title: "Keyboard-first Quick Panel",
-        body: "Summon a compact panel anywhere—switch folders with Tab, preview with Space, and jump straight to fresh activity."
+        id: "preview",
+        index: "02",
+        title: "Enhanced Multi-Format Preview",
+        body: "Press Space to inspect 3D CAD, rendered Markdown, code, HTML, CSV, and ZIP archives—via a pinnable preview window, right-side pane, or optional Finder Space takeover.",
+        meta: "Space window · ⇧⌘P split pane · Optional Finder takeover",
+        visual: "main",
+        caption: "Enhanced Preview · Standalone pinnable window and embedded split pane"
       },
       {
-        label: "03",
-        title: "Live file activity",
-        body: "Track newly created files by project or format so Agent outputs are ready the moment they land."
+        id: "quickPanel",
+        index: "03",
+        title: "Keyboard-First Quick Panel",
+        body: "Summon a compact floating panel from any app. Switch folders with Tab, preview with Space, open with Return, copy paths, or drag straight into your workflow.",
+        meta: "⌃⌥Space anywhere · Tab to switch · Remembers size",
+        visual: "quick",
+        caption: "Quick Panel · Tab to switch · Space to preview · ↵ to open"
+      },
+      {
+        id: "folders",
+        index: "04",
+        title: "Pinned Folders & Local Sync",
+        body: "Downloads is ready out of the box—pin any folder from the sidebar “+” or right-click menu to sync with File Activity, plus optional one-way local folder sync.",
+        meta: "One-click pin · Synced with Activity · Folder Sync",
+        visual: "quick",
+        caption: "Common Folders · Instant sidebar pinning with abbreviated paths for duplicates"
       }
     ],
-    workflowEyebrow: "Workflow",
-    workflowTitle: "A visual app for people. A CLI for Agents.",
-    workflowLead: "Everything stays local-first. The CLI returns paths and activity read-only without touching your files.",
-    workflow: [
+    previewTitle: "Inspect what Quick Look skips.",
+    previewLead:
+      "A native multi-engine preview router covering 3D CAD, rendered docs, source code, tables, subtitles, and archives—each individually toggleable in Settings.",
+    formatFilters: [
+      { id: "all", label: "All" },
+      { id: "cad", label: "3D & CAD" },
+      { id: "docs", label: "Docs & Data" },
+      { id: "code", label: "Code & CNC" },
+      { id: "archive", label: "Archives" }
+    ],
+    formatRows: [
       {
-        label: "Browse",
-        title: "Work with files in a calm Mac flow",
-        body: "Open pinned folders, Quick Look preview, drag into Transit, or open straight in your terminal."
+        id: "cad",
+        label: "3D & CAD",
+        summary: "Interactive orbit and zoom with binary mesh caching—no heavy CAD app required.",
+        formats: ["STEP / STP", "IGES / IGS", "BREP", "STL", "3MF", "GLTF / GLB", "OBJ", "PLY", "FCStd"]
       },
       {
-        label: "Focus",
-        title: "Filter noise by format and folder",
-        body: "Browse across folders by md, pdf, step, dmg, or your own extensions while ignoring build artifacts."
+        id: "docs",
+        label: "Docs & Data",
+        summary: "Rendered Markdown with outline, HTML visual/source toggle, native CSV tables, and subtitles.",
+        formats: ["Markdown", "HTML", "CSV / TSV", "SRT / VTT", "PDF", "Images / Media"]
       },
       {
-        label: "Ask",
-        title: "Hand exact paths to an Agent",
-        body: "Return structured JSON or plain paths so coding Agents pick up the right files immediately."
+        id: "code",
+        label: "Code & CNC",
+        summary: "Clean monospace syntax highlighting plus CNC G-Code inspection.",
+        formats: ["Swift", "TypeScript", "Python", "Rust / Go", "JSON / YAML", "Shell", "CNC G-Code"]
+      },
+      {
+        id: "archive",
+        label: "Archives",
+        summary: "Inspect archive trees and file sizes directly without extracting onto disk.",
+        formats: ["ZIP", "TAR", "TGZ / TAR.GZ"]
       }
     ],
-    cliEyebrow: "FileBox CLI",
-    cliTitle: "A read-only entry point for Agents",
-    cliLead: "Install the CLI in FileBox Settings to query recent files from your terminal or AI assistant.",
+    previewModes: [
+      {
+        keys: ["Space"],
+        title: "Standalone Preview Window",
+        body: "Works across the main window, Quick Panel, and File Activity—pinnable on top."
+      },
+      {
+        keys: ["⇧", "⌘", "P"],
+        title: "Main Window Preview Pane",
+        body: "Shares the same workbench sheet as your file list and updates as you step."
+      },
+      {
+        keys: ["Finder"],
+        title: "Optional Finder Takeover",
+        body: "Enable in Settings so pressing Space in Finder opens FileBox preview."
+      }
+    ],
+    cliTitle: "A read-only entry point for terminals & Agents.",
+    cliLead:
+      "Install the filebox CLI from Settings → General. It stays strictly read-only—returning paths and activity without ever modifying your files.",
+    cliExamples: [
+      {
+        id: "activity",
+        label: "Activity",
+        command: "filebox activity --focused --path-only --limit 3",
+        output: `/Users/alex/Downloads/bracket-v2.step
+/Users/alex/Projects/filebox/DESIGN.md
+/Users/alex/Downloads/release-notes.pdf`
+      },
+      {
+        id: "folders",
+        label: "Folders",
+        command: "filebox folders --json",
+        output: `{
+  "folders": [
+    { "name": "Downloads", "path": "/Users/alex/Downloads", "monitored": true },
+    { "name": "GitHub", "path": "/Users/alex/GitHub", "monitored": true }
+  ]
+}`
+      },
+      {
+        id: "capabilities",
+        label: "Capabilities",
+        command: "filebox --capabilities --json",
+        output: `{
+  "cli": "filebox",
+  "readOnly": true,
+  "commands": ["folders", "activity"]
+}`
+      }
+    ],
     copyCommand: "Copy",
     copied: "Copied",
-    downloadTitle: "Start with a quieter file workspace",
-    downloadLead: "Download the latest DMG, drag FileBox into Applications, and pin your everyday folders.",
+    downloadTitle: "Start with a quieter file workbench",
+    downloadLead: "Download the latest DMG and drag FileBox into Applications. Light & dark native appearances with silent updates.",
     downloadButton: assetSizeMB ? `Download DMG (${assetSizeMB})` : "Download DMG",
     releaseHighlightsTitle: `What's new in v${currentVersion}`,
     releaseLink: "Release notes & history",
-    footer: "FileBox is a local-first macOS file access utility."
+    footer: "FileBox is a local-first native macOS file workbench."
   }
 };
 
 function getInitialLocale(): Locale {
-  if (typeof window === "undefined") {
-    return "zh";
-  }
-  const saved = window.localStorage.getItem("filebox-site-locale");
+  if (typeof window === "undefined") return "zh";
   const requested = new URLSearchParams(window.location.search).get("lang");
-  if (requested === "zh" || requested === "en") {
-    return requested;
-  }
-  if (saved === "zh" || saved === "en") {
-    return saved;
-  }
+  if (requested === "zh" || requested === "en") return requested;
+  const saved = window.localStorage.getItem("filebox-site-locale");
+  if (saved === "zh" || saved === "en") return saved;
   return window.navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
+}
+
+function getInitialTheme(): Theme {
+  if (typeof window === "undefined") return "light";
+  const saved = window.localStorage.getItem("filebox-site-theme");
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [activeFeature, setActiveFeature] = useState<FeatureId>("quickPanel");
+  const [activeFormatFilter, setActiveFormatFilter] = useState<FormatCategoryId>("all");
+  const [activeCliExample, setActiveCliExample] = useState<CliExampleId>("activity");
   const [copied, setCopied] = useState(false);
+
   const text = copy[locale];
-  const releaseSummary = locale === "zh"
-    ? stableRelease.summary["zh-Hans"]
-    : stableRelease.summary.en;
+  const releaseSummary = locale === "zh" ? stableRelease.summary["zh-Hans"] : stableRelease.summary.en;
+  const selectedFeature = text.features.find((item) => item.id === activeFeature) ?? text.features[0];
+  const visibleFormatRows =
+    activeFormatFilter === "all"
+      ? text.formatRows
+      : text.formatRows.filter((row) => row.id === activeFormatFilter);
+  const currentCli = text.cliExamples.find((ex) => ex.id === activeCliExample) ?? text.cliExamples[0];
 
   useEffect(() => {
     document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
-    document.title = locale === "zh"
-      ? "FileBox - 更安静的 Mac 文件工作区"
-      : "FileBox - A quieter file workspace for Mac";
+    document.title =
+      locale === "zh"
+        ? "FileBox — 原生 macOS 本地文件工作台"
+        : "FileBox — A quieter file workbench for Mac";
     window.localStorage.setItem("filebox-site-locale", locale);
   }, [locale]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("filebox-site-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     if (!copied) return;
@@ -236,11 +438,11 @@ export default function App() {
 
   const handleCopyCommand = async () => {
     try {
-      await navigator.clipboard.writeText(cliCommand);
+      await navigator.clipboard.writeText(currentCli.command);
       setCopied(true);
     } catch {
       const textarea = document.createElement("textarea");
-      textarea.value = cliCommand;
+      textarea.value = currentCli.command;
       textarea.style.position = "fixed";
       textarea.style.opacity = "0";
       document.body.appendChild(textarea);
@@ -259,69 +461,54 @@ export default function App() {
             className="brand-mark"
             src="/images/filebox-box-transparent-20260425.png"
             alt=""
-            width="36"
-            height="36"
+            width="34"
+            height="34"
             aria-hidden="true"
           />
           <span>FileBox</span>
         </a>
-        <nav className="nav-links" aria-label="Primary navigation">
-          <a href="#features">{text.nav[0]}</a>
-          <a href="#workflow">{text.nav[1]}</a>
-          <a href="#cli">{text.nav[2]}</a>
-          <a href="#download">{text.nav[3]}</a>
-        </nav>
-        <div className="mobile-language-control" aria-label={text.langLabel}>
-          <ToggleGroup.Root
-            type="single"
-            value={locale}
-            onValueChange={(value) => {
-              if (value === "zh" || value === "en") {
-                setLocale(value);
-              }
-            }}
-            aria-label={text.langLabel}
+
+        <div className="topbar-controls">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
+            aria-label={theme === "light" ? text.themeToDark : text.themeToLight}
+            title={theme === "light" ? text.themeToDark : text.themeToLight}
           >
-            <ToggleGroup.Item value="zh" aria-label="中文">
-              <span className="language-label language-label-zh">中</span>
-            </ToggleGroup.Item>
-            <ToggleGroup.Item value="en" aria-label="English">
-              <span className="language-label">EN</span>
-            </ToggleGroup.Item>
-          </ToggleGroup.Root>
-        </div>
-        <div className="language-control" aria-label={text.langLabel}>
-          <ToggleGroup.Root
-            type="single"
-            value={locale}
-            onValueChange={(value) => {
-              if (value === "zh" || value === "en") {
-                setLocale(value);
-              }
-            }}
-            aria-label={text.langLabel}
-          >
-            <ToggleGroup.Item value="zh" aria-label="中文">
-              <span className="language-label language-label-zh">中</span>
-            </ToggleGroup.Item>
-            <ToggleGroup.Item value="en" aria-label="English">
-              <span className="language-label">EN</span>
-            </ToggleGroup.Item>
-          </ToggleGroup.Root>
+            {theme === "light" ? <Moon size={14} aria-hidden="true" /> : <Sun size={14} aria-hidden="true" />}
+          </button>
+
+          <div className="language-control" aria-label={text.langLabel}>
+            <ToggleGroup.Root
+              type="single"
+              value={locale}
+              onValueChange={(value) => {
+                if (value === "zh" || value === "en") setLocale(value);
+              }}
+              aria-label={text.langLabel}
+            >
+              <ToggleGroup.Item value="zh" aria-label="中文">
+                <span className="language-label language-label-zh">中</span>
+              </ToggleGroup.Item>
+              <ToggleGroup.Item value="en" aria-label="English">
+                <span className="language-label">EN</span>
+              </ToggleGroup.Item>
+            </ToggleGroup.Root>
+          </div>
         </div>
       </header>
 
       <main id="top">
         <section className="hero-section">
           <div className="hero-copy">
-            <p className="eyebrow">{text.eyebrow}</p>
             <h1>
               {locale === "zh" ? (
                 <>
-                  少翻几层目录，<span className="hero-title-nowrap">快一点进入工作</span>
+                  文件在手边，<span className="hero-title-nowrap">工作不打断</span>
                 </>
               ) : (
-                text.heroTitle
+                "Every file at hand. Zero broken flow."
               )}
             </h1>
             <p className="hero-lead">{text.heroLead}</p>
@@ -345,11 +532,11 @@ export default function App() {
             </div>
           </div>
 
-          <div className="hero-art" aria-label={text.screenshotAlt}>
+          <div className="hero-art" aria-label={text.heroScreenshotAlt}>
             <div className="window-card">
               <img
-                src="/images/filebox-main-window-hero-20261122.png"
-                alt={text.screenshotAlt}
+                src={HERO_SCREENSHOT_SRC}
+                alt={text.heroScreenshotAlt}
                 width="1024"
                 height="790"
                 fetchPriority="high"
@@ -360,60 +547,129 @@ export default function App() {
 
         <section id="features" className="section split-section">
           <div className="section-copy">
-            <p className="eyebrow">{text.valueEyebrow}</p>
-            <h2>{text.valueTitle}</h2>
-            <p>{text.valueLead}</p>
-            <figure className="quick-panel-showcase">
-              <div className="window-card quick-panel-card">
+            <h2>{text.featuresTitle}</h2>
+            <p>{text.featuresLead}</p>
+
+            <figure
+              className={`feature-showcase${selectedFeature.visual === "quick" ? " is-quick" : ""}`}
+            >
+              <div
+                className={`window-card${selectedFeature.visual === "quick" ? " quick-panel-card" : ""}`}
+              >
                 <img
-                  src="/images/filebox-quick-window-20261122.png"
-                  alt={text.quickPanelAlt}
-                  width="750"
-                  height="896"
+                  src={selectedFeature.visual === "quick" ? QUICK_PANEL_SCREENSHOT_SRC : HERO_SCREENSHOT_SRC}
+                  alt={selectedFeature.visual === "quick" ? text.quickPanelAlt : text.heroScreenshotAlt}
+                  width={selectedFeature.visual === "quick" ? 750 : 1024}
+                  height={selectedFeature.visual === "quick" ? 896 : 790}
                   loading="lazy"
                 />
               </div>
-              <figcaption>{text.quickPanelCaption}</figcaption>
+              <figcaption>{selectedFeature.caption}</figcaption>
             </figure>
           </div>
-          <div className="feature-stack">
-            {text.features.map((feature) => (
-              <article className="feature-row" key={feature.title}>
-                <span className="feature-index">{feature.label}</span>
-                <div>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.body}</p>
+
+          <div className="feature-stack" role="tablist" aria-label={text.featuresTitle}>
+            {text.features.map((feature) => {
+              const isSelected = feature.id === activeFeature;
+              return (
+                <button
+                  key={feature.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  className={`feature-row${isSelected ? " is-active" : ""}`}
+                  onClick={() => setActiveFeature(feature.id)}
+                >
+                  <span className="feature-index">{feature.index}</span>
+                  <div className="feature-row-body">
+                    <h3>{feature.title}</h3>
+                    <p>{feature.body}</p>
+                    <span className="feature-meta">{feature.meta}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="preview" className="section preview-section">
+          <div className="preview-header">
+            <div className="section-heading">
+              <h2>{text.previewTitle}</h2>
+              <p>{text.previewLead}</p>
+            </div>
+
+            <div className="editorial-tabs" role="tablist" aria-label={text.previewTitle}>
+              {text.formatFilters.map((filter) => (
+                <button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeFormatFilter === filter.id}
+                  className={`editorial-tab${activeFormatFilter === filter.id ? " is-active" : ""}`}
+                  onClick={() => setActiveFormatFilter(filter.id)}
+                >
+                  {filter.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="format-ledger">
+            {visibleFormatRows.map((row) => (
+              <article className="format-ledger-row" key={row.id}>
+                <span className="format-ledger-label">{row.label}</span>
+                <p className="format-ledger-summary">{row.summary}</p>
+                <div className="format-ledger-tags">
+                  {row.formats.map((format) => (
+                    <code key={format}>{format}</code>
+                  ))}
                 </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="preview-modes-strip">
+            {text.previewModes.map((mode) => (
+              <article className="preview-mode-item" key={mode.title}>
+                <div className="keycap-group">
+                  {mode.keys.map((key) => (
+                    <kbd className="keycap" key={key}>
+                      {key}
+                    </kbd>
+                  ))}
+                </div>
+                <h3>{mode.title}</h3>
+                <p>{mode.body}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section id="workflow" className="section workflow-section">
-          <div className="section-heading">
-            <p className="eyebrow">{text.workflowEyebrow}</p>
-            <h2>{text.workflowTitle}</h2>
-            <p>{text.workflowLead}</p>
-          </div>
-          <div className="workflow-grid">
-            <div className="workflow-list">
-              {text.workflow.map((item) => (
-                <article key={item.title}>
-                  <span>{item.label}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </article>
+        <section id="cli" className="section cli-section">
+          <div className="cli-copy">
+            <h2>{text.cliTitle}</h2>
+            <p>{text.cliLead}</p>
+
+            <div className="editorial-tabs cli-tabs" role="tablist" aria-label="CLI examples">
+              {text.cliExamples.map((example) => (
+                <button
+                  key={example.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCliExample === example.id}
+                  className={`editorial-tab${activeCliExample === example.id ? " is-active" : ""}`}
+                  onClick={() => {
+                    setActiveCliExample(example.id);
+                    setCopied(false);
+                  }}
+                >
+                  {example.label}
+                </button>
               ))}
             </div>
           </div>
-        </section>
 
-        <section id="cli" className="section cli-section">
-          <div className="cli-copy">
-            <p className="eyebrow">{text.cliEyebrow}</p>
-            <h2>{text.cliTitle}</h2>
-            <p>{text.cliLead}</p>
-          </div>
           <div className="cli-showcase">
             <div className="terminal-card" aria-label="FileBox CLI">
               <div className="terminal-dots" aria-hidden="true">
@@ -421,7 +677,7 @@ export default function App() {
                 <span />
                 <span />
               </div>
-              <code>{cliCommand}</code>
+              <code>{currentCli.command}</code>
               <button
                 type="button"
                 className={`copy-button${copied ? " is-copied" : ""}`}
@@ -433,7 +689,7 @@ export default function App() {
               </button>
             </div>
             <pre className="cli-output" aria-label="Example CLI output">
-              <code>{cliSampleOutput}</code>
+              <code>{currentCli.output}</code>
             </pre>
           </div>
         </section>

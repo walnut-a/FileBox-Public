@@ -220,7 +220,7 @@ const copy: Record<Locale, SiteCopy> = {
     ],
     cliTitle: "给终端与 AI Agent 的只读入口。",
     cliLead:
-      "在「设置 → 通用 → 命令行工具」中安装 filebox CLI。它严格只读，只返回路径和文件动态，绝不删除、移动或修改你的任何文件。",
+      "在「设置 → 高级 → 命令行工具」中安装 filebox CLI。它严格只读，只返回路径和文件动态，绝不删除、移动或修改你的任何文件。",
     cliExamples: [
       {
         id: "activity",
@@ -361,7 +361,7 @@ const copy: Record<Locale, SiteCopy> = {
     ],
     cliTitle: "A read-only entry point for terminals & Agents.",
     cliLead:
-      "Install the filebox CLI from Settings → General. It stays strictly read-only—returning paths and activity without ever modifying your files.",
+      "Install the filebox CLI from Settings → Advanced. It stays strictly read-only—returning paths and activity without ever modifying your files.",
     cliExamples: [
       {
         id: "activity",

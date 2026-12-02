@@ -1,25 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.15",
-  "build": "20261203.0058",
-  "publishedAt": "2026-12-02T17:08:29Z",
+  "version": "1.6.16",
+  "build": "20261203.0338",
+  "publishedAt": "2026-12-02T19:52:18Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.15",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.16",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.15/FileBox_v1.6.15_b20261203.0058.dmg",
-    "size": 14253546,
-    "sha256": "e5247c9d0b26926978525c8bfe01085ecfda5f7863e50517c0c23a9a38680417"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.16/FileBox_v1.6.16_b20261203.0338.dmg",
+    "size": 14392490,
+    "sha256": "4c6be4af0dc619bafaee4b626dbd94fbaa24e9666b2e419329724b92ba160bc9"
   },
   "summary": {
     "zh-Hans": [
-      "首次打开主窗口时，三步引导带你添加常用目录、试用快捷窗口和了解文件预览。",
-      "可从帮助菜单或「设置 → 关于 FileBox」重看引导。"
+      "设置按用途分组，快捷窗口、文件预览和高级选项各有独立入口。",
+      "支持自动、浅色和深色显示，可选择暖纸或原生白灰主题。",
+      "可拖入单个文件夹固定常用目录，新手引导加入支持减少动态效果的过渡动画。"
     ],
     "en": [
-      "Get started in three steps. Pin folders, try the Quick Panel, and learn how to preview files.",
-      "Reopen Quick Start from the Help menu or Settings → About FileBox."
+      "Settings now has dedicated Quick Panel, File Preview and Advanced sections.",
+      "Choose System, Light or Dark appearance and switch between Warm Paper and Native Gray.",
+      "Pin a folder by dragging it onto the sidebar. Quick Start transitions respect Reduce Motion."
     ]
   }
 }

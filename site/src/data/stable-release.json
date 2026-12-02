@@ -1,23 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.13",
-  "build": "20261201.1353",
-  "publishedAt": "2026-12-01T06:00:37Z",
+  "version": "1.6.14",
+  "build": "20261202.2011",
+  "publishedAt": "2026-12-02T12:45:55Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.13",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.14",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.13/FileBox_v1.6.13_b20261201.1353.dmg",
-    "size": 13792815,
-    "sha256": "c6dc0536582cc3e91bd516f7c3b9e0450f9ef0c9851e3c46c29034d271d3f42a"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.14/FileBox_v1.6.14_b20261202.2011.dmg",
+    "size": 14097614,
+    "sha256": "5564e574e7f69997326413fb737a75a336730ede4a0009cfa2021eaa72fefc80"
   },
   "summary": {
     "zh-Hans": [
-      "主窗口预览栏和独立预览窗的「更多」按钮已恢复悬停高亮，指针移开后恢复原样。"
+      "从路径或右键菜单固定常用目录，连续切换文件夹时更快显示内容。",
+      "新增字幕、CNC 和 FreeCAD 等预览。支持复制文件，以及在应用内下载并校验更新。",
+      "文件动态可按目录名忽略内容，离线旧目录重新挂载后会保留屏蔽规则。"
     ],
     "en": [
-      "The More button in the preview pane and in separate preview windows highlights on hover again and returns to normal when the pointer leaves."
+      "Pin folders by path or from the context menu and browse folders faster.",
+      "Preview subtitles, CNC programs and FreeCAD thumbnails, copy files, and download verified updates in the app.",
+      "Ignore directories by name in Recent Activity and preserve exclusions when an offline legacy folder returns."
     ]
   }
 }

@@ -2,26 +2,24 @@
   "schemaVersion": 1,
   "channel": "stable",
   "version": "1.6.14",
-  "build": "20261202.2011",
-  "publishedAt": "2026-12-02T12:45:55Z",
+  "build": "20261202.2111",
+  "publishedAt": "2026-12-02T13:32:40Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
   "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.14",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.14/FileBox_v1.6.14_b20261202.2011.dmg",
-    "size": 14097614,
-    "sha256": "5564e574e7f69997326413fb737a75a336730ede4a0009cfa2021eaa72fefc80"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.14/FileBox_v1.6.14_b20261202.2111.dmg",
+    "size": 14097973,
+    "sha256": "acd4494516ae0c0e97c1563fb9f425571e43b117da8e9597581304b630b7c35b"
   },
   "summary": {
     "zh-Hans": [
-      "从路径或右键菜单固定常用目录，连续切换文件夹时更快显示内容。",
-      "新增字幕、CNC 和 FreeCAD 等预览。支持复制文件，以及在应用内下载并校验更新。",
-      "文件动态可按目录名忽略内容，离线旧目录重新挂载后会保留屏蔽规则。"
+      "修复文件动态设置中屏蔽规则卡片的排版。忽略目录名支持批量添加、逐个移除。",
+      "已停止记录的根目录和同名目录会显示路径，方便区分。"
     ],
     "en": [
-      "Pin folders by path or from the context menu and browse folders faster.",
-      "Preview subtitles, CNC programs and FreeCAD thumbnails, copy files, and download verified updates in the app.",
-      "Ignore directories by name in Recent Activity and preserve exclusions when an offline legacy folder returns."
+      "Improved the Ignore Rules layout in Recent Activity settings. Add ignored folder names in batches and remove individual tags.",
+      "Stopped recording entries now show paths for root folders and folders with the same name."
     ]
   }
 }

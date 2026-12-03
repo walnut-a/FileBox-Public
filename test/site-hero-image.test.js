@@ -32,7 +32,11 @@ test("website hero uses the latest screenshot without cropping it on mobile", ()
   assert.match(appSource, /filebox-demo-quick\.png/);
   assert.ok(fs.existsSync(heroImagePath));
   assert.ok(fs.existsSync(quickPanelImagePath));
-  assert.match(windowCardImgStyles, /clip-path:\s*inset\(2px round 20px\);/);
+  const proportionalClip = /clip-path:\s*inset\([\d.]+% [\d.]+% round [\d.]+%\s*\/\s*[\d.]+%\)/;
+  assert.match(windowCardImgStyles, proportionalClip);
+  assert.match(styles.match(/\.quick-panel-card img\s*{[^}]*}/s)?.[0] ?? "", proportionalClip);
+  assert.doesNotMatch(mobileStyles, /\.window-card img\s*{[^}]*clip-path:/s);
+  assert.match(styles, /\.feature-stage\s*{[^}]*height:\s*clamp\(360px, 64vw, 600px\)/s);
   assert.match(mobileStyles, /\.window-card\s*{[^}]*aspect-ratio:\s*auto;/s);
   assert.match(mobileStyles, /\.window-card img\s*{[^}]*height:\s*auto;/s);
   assert.match(mobileStyles, /\.window-card img\s*{[^}]*object-fit:\s*contain;/s);

@@ -353,7 +353,7 @@ h3 {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  color: var(--ink-soft);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
@@ -363,7 +363,6 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--ink-muted);
 }
 
 .meta-dot {
@@ -398,11 +397,13 @@ h3 {
   width: 100%;
   height: auto;
   display: block;
-  clip-path: inset(2px round 20px);
+  /* 1920 × 1152 的横图：四边各收约 21px，圆角半径约 35px，随图等比缩放。 */
+  clip-path: inset(1.83% 1.1% round 1.8% / 3%);
 }
 
 .quick-panel-card img {
-  clip-path: inset(2px round 16px);
+  /* 720 × 896 的快捷窗口：四边同样收约 21px，保留标题栏和底部快捷键。 */
+  clip-path: inset(2.35% 2.92% round 4% / 3.21%);
 }
 
 /* Sections */
@@ -917,7 +918,24 @@ footer a:hover {
   }
 
   .feature-stage {
-    min-height: 360px;
+    height: clamp(360px, 64vw, 600px);
+    min-height: 0;
+  }
+
+  .feature-stage-frame {
+    min-height: 0;
+  }
+
+  .feature-stage-frame .window-card {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .feature-stage-frame img {
+    width: auto;
+    max-height: 100%;
   }
 
   .format-grid,
@@ -943,7 +961,6 @@ footer a:hover {
   .window-card img {
     height: auto;
     object-fit: contain;
-    clip-path: inset(2px round 14px);
   }
 
   .cli-surface-bar {

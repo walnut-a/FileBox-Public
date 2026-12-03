@@ -1,8 +1,12 @@
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import {
+  Activity,
   ArrowDownToLine,
   Check,
+  Command,
   Copy,
+  Eye,
+  FolderOpen,
   Moon,
   Sun,
   TerminalSquare
@@ -27,12 +31,10 @@ const releaseNotesURL = stableRelease.releaseNotesURL ?? releaseURL;
 
 const HERO_SCREENSHOT_SRC = "/images/filebox-demo-main.png";
 const QUICK_PANEL_SCREENSHOT_SRC = "/images/filebox-demo-quick.png";
-
 const ACTIVITY_SCREENSHOT_SRC = "/images/filebox-demo-activity.png";
 
 type FeatureItem = {
   id: FeatureId;
-  index: string;
   title: string;
   body: string;
   meta: string;
@@ -130,7 +132,6 @@ const copy: Record<Locale, SiteCopy> = {
     features: [
       {
         id: "activity",
-        index: "01",
         title: "实时文件动态",
         body: "按时间线归拢关注目录和项目的近期产出，也支持按格式跨目录浏览、自动识别 Git Worktree 工作区，并自定义忽略目录名。",
         meta: "时间线 · 按格式 · Worktree · 屏蔽规则",
@@ -139,7 +140,6 @@ const copy: Record<Locale, SiteCopy> = {
       },
       {
         id: "preview",
-        index: "02",
         title: "多格式增强预览",
         body: "按空格免装软件直看 3D CAD、渲染 Markdown、代码、HTML、CSV 与 ZIP 压缩包。支持主窗口右侧预览栏与可置顶独立窗，可选开启访达空格接管。",
         meta: "Space 独立窗 · ⇧⌘P 右侧分栏 · 可选访达接管",
@@ -148,7 +148,6 @@ const copy: Record<Locale, SiteCopy> = {
       },
       {
         id: "quickPanel",
-        index: "03",
         title: "全键盘快捷窗口",
         body: "按下全局快捷键随时呼出悬浮面板，不打断当前工作。Tab 切目录、Space 空格预览、回车直开或一键复制路径，拖拽流转一步到位。",
         meta: "⌃⌥Space 全局呼出 · Tab 切目录 · 记住宽高位置",
@@ -157,7 +156,6 @@ const copy: Record<Locale, SiteCopy> = {
       },
       {
         id: "folders",
-        index: "04",
         title: "常用目录与本地同步",
         body: "默认提供「下载」，点击侧栏 + 或右键任意文件夹即可固定为常用目录，自动联动「文件动态」；支持按需配置本地文件夹单向同步。",
         meta: "一键固定 · 自动联动动态 · 本地文件夹同步",
@@ -271,7 +269,6 @@ const copy: Record<Locale, SiteCopy> = {
     features: [
       {
         id: "activity",
-        index: "01",
         title: "Live File Activity",
         body: "Gather recent outputs by timeline or browse across folders by file format, with automatic Git Worktree grouping and customizable ignore rules.",
         meta: "Timeline · By Format · Worktrees · Ignore Rules",
@@ -280,7 +277,6 @@ const copy: Record<Locale, SiteCopy> = {
       },
       {
         id: "preview",
-        index: "02",
         title: "Enhanced Multi-Format Preview",
         body: "Press Space to inspect 3D CAD, rendered Markdown, code, HTML, CSV, and ZIP archives—via a pinnable preview window, right-side pane, or optional Finder Space takeover.",
         meta: "Space window · ⇧⌘P split pane · Optional Finder takeover",
@@ -289,7 +285,6 @@ const copy: Record<Locale, SiteCopy> = {
       },
       {
         id: "quickPanel",
-        index: "03",
         title: "Keyboard-First Quick Panel",
         body: "Summon a compact floating panel from any app. Switch folders with Tab, preview with Space, open with Return, copy paths, or drag straight into your workflow.",
         meta: "⌃⌥Space anywhere · Tab to switch · Remembers size",
@@ -298,7 +293,6 @@ const copy: Record<Locale, SiteCopy> = {
       },
       {
         id: "folders",
-        index: "04",
         title: "Pinned Folders & Local Sync",
         body: "Downloads is ready out of the box—pin any folder from the sidebar “+” or right-click menu to sync with File Activity, plus optional one-way local folder sync.",
         meta: "One-click pin · Synced with Activity · Folder Sync",
@@ -396,6 +390,19 @@ const copy: Record<Locale, SiteCopy> = {
   }
 };
 
+function FeatureIcon({ id }: { id: FeatureId }) {
+  switch (id) {
+    case "activity":
+      return <Activity size={16} aria-hidden="true" />;
+    case "preview":
+      return <Eye size={16} aria-hidden="true" />;
+    case "quickPanel":
+      return <Command size={16} aria-hidden="true" />;
+    case "folders":
+      return <FolderOpen size={16} aria-hidden="true" />;
+  }
+}
+
 function getInitialLocale(): Locale {
   if (typeof window === "undefined") return "zh";
   const requested = new URLSearchParams(window.location.search).get("lang");
@@ -459,7 +466,7 @@ function CopyCommandButton({ command, text }: { command: string; text: SiteCopy 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
-  const [activeFeature, setActiveFeature] = useState<FeatureId>("quickPanel");
+  const [activeFeature, setActiveFeature] = useState<FeatureId>("activity");
   const [activeFormatFilter, setActiveFormatFilter] = useState<FormatCategoryId>("all");
   const [activeCliExample, setActiveCliExample] = useState<CliExampleId>("activity");
 
@@ -494,8 +501,8 @@ export default function App() {
             className="brand-mark"
             src="/images/filebox-box-transparent-20260425.png"
             alt=""
-            width="34"
-            height="34"
+            width="32"
+            height="32"
             aria-hidden="true"
           />
           <span>FileBox</span>
@@ -545,101 +552,113 @@ export default function App() {
               )}
             </h1>
             <p className="hero-lead">{text.heroLead}</p>
-            <div className="hero-actions">
+            <div className="hero-actions centered">
               <a className="button primary" href={directDownloadURL}>
-                <ArrowDownToLine aria-hidden="true" size={17} />
+                <ArrowDownToLine aria-hidden="true" size={16} />
                 {text.primaryCta}
               </a>
               <a className="button secondary" href={cliDocsURL}>
-                <TerminalSquare aria-hidden="true" size={17} />
+                <TerminalSquare aria-hidden="true" size={16} />
                 {text.secondaryCta}
               </a>
             </div>
-            <div className="release-strip" aria-label="Release information">
+            <div className="release-meta" aria-label="Release information">
               <span className="release-version">
                 <i className="accent-dot" aria-hidden="true" />
                 {text.latest}
               </span>
+              <span className="meta-dot" aria-hidden="true">·</span>
               <span>{text.system}</span>
-              {assetSizeMB && <span>{assetSizeMB}</span>}
+              {assetSizeMB && (
+                <>
+                  <span className="meta-dot" aria-hidden="true">·</span>
+                  <span>{assetSizeMB}</span>
+                </>
+              )}
             </div>
           </div>
 
-          <div className="hero-art" aria-label={text.heroScreenshotAlt}>
+          <div className="hero-stage" aria-label={text.heroScreenshotAlt}>
             <div className="window-card">
               <img
                 src={HERO_SCREENSHOT_SRC}
                 alt={text.heroScreenshotAlt}
-                width="944"
-                height="560"
-                fetchPriority="high"
+                width="960"
+                height="576"
               />
             </div>
           </div>
         </section>
 
-        <section id="features" className="section split-section">
-          <div className="section-copy">
+        <section id="features" className="section">
+          <div className="section-intro">
             <h2>{text.featuresTitle}</h2>
             <p>{text.featuresLead}</p>
+          </div>
 
-            <figure
-              className={`feature-showcase${selectedFeature.visual === "quick" ? " is-quick" : ""}`}
-            >
+          <div className="workbench-showcase">
+            <div className="feature-list" role="tablist" aria-label={text.featuresTitle}>
+              {text.features.map((feature) => {
+                const isSelected = feature.id === activeFeature;
+                return (
+                  <button
+                    key={feature.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`feature-card${isSelected ? " is-active" : ""}`}
+                    onClick={() => setActiveFeature(feature.id)}
+                  >
+                    <div className="feature-card-header">
+                      <span className="feature-icon-well">
+                        <FeatureIcon id={feature.id} />
+                      </span>
+                      <h3>{feature.title}</h3>
+                    </div>
+                    <p>{feature.body}</p>
+                    <span className="feature-meta">{feature.meta}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <figure className="feature-stage">
               <div
-                className={`window-card${selectedFeature.visual === "quick" ? " quick-panel-card" : ""}`}
+                key={selectedFeature.id}
+                className={`feature-stage-frame${selectedFeature.visual === "quick" ? " is-quick" : ""}`}
               >
-                <img
-                  src={{ main: HERO_SCREENSHOT_SRC, activity: ACTIVITY_SCREENSHOT_SRC, quick: QUICK_PANEL_SCREENSHOT_SRC }[selectedFeature.visual]}
-                  alt={{ main: text.heroScreenshotAlt, activity: text.activityAlt, quick: text.quickPanelAlt }[selectedFeature.visual]}
-                  width={selectedFeature.visual === "quick" ? 360 : 944}
-                  height={selectedFeature.visual === "quick" ? 408 : 560}
-                  loading="lazy"
-                />
+                <div
+                  className={`window-card${selectedFeature.visual === "quick" ? " quick-panel-card" : ""}`}
+                >
+                  <img
+                    src={{ main: HERO_SCREENSHOT_SRC, activity: ACTIVITY_SCREENSHOT_SRC, quick: QUICK_PANEL_SCREENSHOT_SRC }[selectedFeature.visual]}
+                    alt={{ main: text.heroScreenshotAlt, activity: text.activityAlt, quick: text.quickPanelAlt }[selectedFeature.visual]}
+                    width={selectedFeature.visual === "quick" ? 360 : 960}
+                    height={selectedFeature.visual === "quick" ? 448 : 576}
+                    loading="lazy"
+                  />
+                </div>
               </div>
               <figcaption>{selectedFeature.caption}</figcaption>
             </figure>
           </div>
-
-          <div className="feature-stack" role="tablist" aria-label={text.featuresTitle}>
-            {text.features.map((feature) => {
-              const isSelected = feature.id === activeFeature;
-              return (
-                <button
-                  key={feature.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  className={`feature-row${isSelected ? " is-active" : ""}`}
-                  onClick={() => setActiveFeature(feature.id)}
-                >
-                  <span className="feature-index">{feature.index}</span>
-                  <div className="feature-row-body">
-                    <h3>{feature.title}</h3>
-                    <p>{feature.body}</p>
-                    <span className="feature-meta">{feature.meta}</span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
         </section>
 
-        <section id="preview" className="section preview-section">
-          <div className="preview-header">
-            <div className="section-heading">
+        <section id="preview" className="section">
+          <div className="section-header-row">
+            <div className="section-intro">
               <h2>{text.previewTitle}</h2>
               <p>{text.previewLead}</p>
             </div>
 
-            <div className="editorial-tabs" role="tablist" aria-label={text.previewTitle}>
+            <div className="segmented-tabs" role="tablist" aria-label={text.previewTitle}>
               {text.formatFilters.map((filter) => (
                 <button
                   key={filter.id}
                   type="button"
                   role="tab"
                   aria-selected={activeFormatFilter === filter.id}
-                  className={`editorial-tab${activeFormatFilter === filter.id ? " is-active" : ""}`}
+                  className={`segmented-tab${activeFormatFilter === filter.id ? " is-active" : ""}`}
                   onClick={() => setActiveFormatFilter(filter.id)}
                 >
                   {filter.label}
@@ -648,12 +667,15 @@ export default function App() {
             </div>
           </div>
 
-          <div className="format-ledger">
+          <div className={`format-grid${visibleFormatRows.length === 1 ? " is-single" : ""}`}>
             {visibleFormatRows.map((row) => (
-              <article className="format-ledger-row" key={row.id}>
-                <span className="format-ledger-label">{row.label}</span>
-                <p className="format-ledger-summary">{row.summary}</p>
-                <div className="format-ledger-tags">
+              <article className="format-card" key={row.id}>
+                <div className="format-card-top">
+                  <h3>{row.label}</h3>
+                  <span className="format-count">{row.formats.length}</span>
+                </div>
+                <p className="format-card-summary">{row.summary}</p>
+                <div className="format-tags">
                   {row.formats.map((format) => (
                     <code key={format}>{format}</code>
                   ))}
@@ -662,9 +684,9 @@ export default function App() {
             ))}
           </div>
 
-          <div className="preview-modes-strip">
+          <div className="preview-modes-grid">
             {text.previewModes.map((mode) => (
-              <article className="preview-mode-item" key={mode.title}>
+              <article className="preview-mode-card" key={mode.title}>
                 <div className="keycap-group">
                   {mode.keys.map((key) => (
                     <kbd className="keycap" key={key}>
@@ -684,14 +706,14 @@ export default function App() {
             <h2>{text.cliTitle}</h2>
             <p>{text.cliLead}</p>
 
-            <div className="editorial-tabs cli-tabs" role="tablist" aria-label="CLI examples">
+            <div className="segmented-tabs cli-tabs" role="tablist" aria-label="CLI examples">
               {text.cliExamples.map((example) => (
                 <button
                   key={example.id}
                   type="button"
                   role="tab"
                   aria-selected={activeCliExample === example.id}
-                  className={`editorial-tab${activeCliExample === example.id ? " is-active" : ""}`}
+                  className={`segmented-tab${activeCliExample === example.id ? " is-active" : ""}`}
                   onClick={() => setActiveCliExample(example.id)}
                 >
                   {example.label}
@@ -700,14 +722,17 @@ export default function App() {
             </div>
           </div>
 
-          <div className="cli-showcase">
-            <div className="terminal-card" aria-label="FileBox CLI">
+          <div className="cli-surface" aria-label="FileBox CLI">
+            <div className="cli-surface-bar">
               <div className="terminal-dots" aria-hidden="true">
                 <span />
                 <span />
                 <span />
               </div>
-              <code>{currentCli.command}</code>
+              <code className="cli-command">
+                <span className="cli-prompt" aria-hidden="true">$</span>
+                {currentCli.command}
+              </code>
               <CopyCommandButton key={currentCli.id} command={currentCli.command} text={text} />
             </div>
             <pre className="cli-output" aria-label="Example CLI output">
@@ -721,15 +746,15 @@ export default function App() {
             className="download-box-mark"
             src="/images/filebox-box-transparent-20260425.png"
             alt=""
-            width="48"
-            height="48"
+            width="52"
+            height="52"
             aria-hidden="true"
           />
           <h2>{text.downloadTitle}</h2>
           <p>{text.downloadLead}</p>
           <div className="hero-actions centered">
             <a className="button primary" href={directDownloadURL}>
-              <ArrowDownToLine aria-hidden="true" size={17} />
+              <ArrowDownToLine aria-hidden="true" size={16} />
               {text.downloadButton}
             </a>
             <a className="button secondary" href={releaseNotesURL}>

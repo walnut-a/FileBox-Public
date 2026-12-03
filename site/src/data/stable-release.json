@@ -1,27 +1,25 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.16",
-  "build": "20261203.0338",
-  "publishedAt": "2026-12-02T19:52:18Z",
+  "version": "1.6.17",
+  "build": "20261204.0117",
+  "publishedAt": "2026-12-03T17:21:00Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.16",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.17",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.16/FileBox_v1.6.16_b20261203.0338.dmg",
-    "size": 14392490,
-    "sha256": "4c6be4af0dc619bafaee4b626dbd94fbaa24e9666b2e419329724b92ba160bc9"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.17/FileBox_v1.6.17_b20261204.0117.dmg",
+    "size": 6411917,
+    "sha256": "9003458929a467629feed25b592e626cd11c7fb324331e9bbe7817beeecc5797"
   },
   "summary": {
     "zh-Hans": [
-      "设置按用途分组，快捷窗口、文件预览和高级选项各有独立入口。",
-      "支持自动、浅色和深色显示，可选择暖纸或原生白灰主题。",
-      "可拖入单个文件夹固定常用目录，新手引导加入支持减少动态效果的过渡动画。"
+      "安装包从 14.4 MB 缩小到 6.4 MB，下载量减少约 55%。",
+      "优化应用图标和关于页插图，保留小尺寸图标的清晰度。"
     ],
     "en": [
-      "Settings now has dedicated Quick Panel, File Preview and Advanced sections.",
-      "Choose System, Light or Dark appearance and switch between Warm Paper and Native Gray.",
-      "Pin a folder by dragging it onto the sidebar. Quick Start transitions respect Reduce Motion."
+      "The download is 6.4 MB, down from 14.4 MB in v1.6.16 (about 55% smaller).",
+      "App and About window artwork take up less space, while small app icons stay clear."
     ]
   }
 }

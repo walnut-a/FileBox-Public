@@ -5,13 +5,14 @@ const test = require("node:test");
 
 const repoRoot = path.resolve(__dirname, "..");
 const appSourcePath = path.join(repoRoot, "site", "src", "App.tsx");
+const htmlPath = path.join(repoRoot, "site", "index.html");
 const stylesPath = path.join(repoRoot, "site", "src", "styles.css");
 const heroImagePath = path.join(
   repoRoot,
   "site",
   "public",
   "images",
-  "filebox-demo-main.png"
+  "filebox-demo-main.webp"
 );
 const quickPanelImagePath = path.join(
   repoRoot,
@@ -27,7 +28,7 @@ test("website hero uses the latest screenshot without cropping it on mobile", ()
   const mobileStyles = styles.slice(styles.indexOf("@media (max-width: 620px)"));
   const windowCardImgStyles = styles.match(/\.window-card img\s*{[^}]*}/s)?.[0] ?? "";
 
-  assert.match(appSource, /filebox-demo-main\.png/);
+  assert.match(appSource, /const HERO_SCREENSHOT_SRC = "\/images\/filebox-demo-main\.webp";/);
   assert.match(appSource, /filebox-demo-quick\.png/);
   assert.ok(fs.existsSync(heroImagePath));
   assert.ok(fs.existsSync(quickPanelImagePath));
@@ -38,15 +39,29 @@ test("website hero uses the latest screenshot without cropping it on mobile", ()
   assert.doesNotMatch(mobileStyles, /\.window-card img\s*{[^}]*object-fit:\s*cover;/s);
 });
 
-test("published window images are the three Figma demos", () => {
+test("the homepage preloads only the WebP used by the hero", () => {
+  const html = fs.readFileSync(htmlPath, "utf8");
+  const imagePreloads = (html.match(/<link\b[^>]+>/g) ?? []).filter(tag =>
+    /\brel="preload"/.test(tag) && /\bas="image"/.test(tag)
+  );
+  assert.equal(imagePreloads.length, 1);
+  assert.match(imagePreloads[0], /href="\/images\/filebox-demo-main\.webp"/);
+  assert.match(imagePreloads[0], /fetchpriority="high"/);
+  const shareImagePath = path.join(path.dirname(heroImagePath), "filebox-demo-main.png");
+  const hero = fs.readFileSync(heroImagePath);
+  assert.equal(hero.toString("ascii", 8, 12), "WEBP");
+  assert.ok(hero.length < fs.statSync(shareImagePath).size);
+});
+
+test("published screenshots include the PNG used for social sharing", () => {
   const imageDir = path.dirname(heroImagePath);
   const productImages = fs.readdirSync(imageDir).filter(name =>
     /^filebox-(demo-|main-window|quick-window|settings-cli)/.test(name)
   );
   assert.deepEqual(productImages.sort(), [
-    "filebox-demo-activity.png", "filebox-demo-main.png", "filebox-demo-quick.png"
+    "filebox-demo-activity.png", "filebox-demo-main.png", "filebox-demo-main.webp", "filebox-demo-quick.png"
   ]);
-  const html = fs.readFileSync(path.join(repoRoot, "site", "index.html"), "utf8");
+  const html = fs.readFileSync(htmlPath, "utf8");
   assert.match(html, /property="og:image"[^>]+filebox-demo-main\.png/);
   assert.match(html, /name="twitter:image"[^>]+filebox-demo-main\.png/);
 });

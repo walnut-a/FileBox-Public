@@ -29,7 +29,7 @@ const cliDocsURL = "https://github.com/walnut-a/FileBox-Public/blob/main/docs/ag
 const releaseURL = "https://github.com/walnut-a/FileBox-Public/releases";
 const releaseNotesURL = stableRelease.releaseNotesURL ?? releaseURL;
 
-const HERO_SCREENSHOT_SRC = "/images/filebox-demo-main.png";
+const HERO_SCREENSHOT_SRC = "/images/filebox-demo-main.webp";
 const QUICK_PANEL_SCREENSHOT_SRC = "/images/filebox-demo-quick.png";
 const ACTIVITY_SCREENSHOT_SRC = "/images/filebox-demo-activity.png";
 

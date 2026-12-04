@@ -1,25 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.17",
-  "build": "20261204.0117",
-  "publishedAt": "2026-12-03T17:21:00Z",
+  "version": "1.6.18",
+  "build": "20261204.1946",
+  "publishedAt": "2026-12-04T11:52:34Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.17",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.18",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.17/FileBox_v1.6.17_b20261204.0117.dmg",
-    "size": 6411917,
-    "sha256": "9003458929a467629feed25b592e626cd11c7fb324331e9bbe7817beeecc5797"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.18/FileBox_v1.6.18_b20261204.1946.dmg",
+    "size": 6639648,
+    "sha256": "451da70091bcae877ce5e22088bec4ecc600fdd03d1e43d149b6073213e2f535"
   },
   "summary": {
     "zh-Hans": [
-      "安装包从 14.4 MB 缩小到 6.4 MB，下载量减少约 55%。",
-      "优化应用图标和关于页插图，保留小尺寸图标的清晰度。"
+      "主窗口支持目录内搜索，快取面板支持跨常用目录搜索，可输入中文、全拼或拼音首字母。",
+      "预览中可以查找 PDF 文字、按原始分辨率复制图片，复制表格时保留单元格内的换行、引号和制表符。",
+      "支持快速重命名文件，以及单独预览和导出 ZIP 中选中的文件。"
     ],
     "en": [
-      "The download is 6.4 MB, down from 14.4 MB in v1.6.16 (about 55% smaller).",
-      "App and About window artwork take up less space, while small app icons stay clear."
+      "Search the current folder or search across favorite folders in the Quick Panel, including by Pinyin or initials.",
+      "Find text in PDFs, copy images at full resolution, and preserve tabs, quotes and line breaks when copying table cells.",
+      "Rename files with a shortcut and preview or export individual files from ZIP archives."
     ]
   }
 }

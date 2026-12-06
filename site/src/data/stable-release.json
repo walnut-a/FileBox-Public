@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.18",
-  "build": "20261204.1946",
-  "publishedAt": "2026-12-04T11:52:34Z",
+  "version": "1.6.19",
+  "build": "20261206.2210",
+  "publishedAt": "2026-12-06T14:16:14Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.18",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.19",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.18/FileBox_v1.6.18_b20261204.1946.dmg",
-    "size": 6639648,
-    "sha256": "451da70091bcae877ce5e22088bec4ecc600fdd03d1e43d149b6073213e2f535"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.19/FileBox_v1.6.19_b20261206.2210.dmg",
+    "size": 6679664,
+    "sha256": "79f217dbf7d8bfbb0ffed2773be988d7fb3254b31f7995cf2c6ea47e61b93b1d"
   },
   "summary": {
     "zh-Hans": [
-      "主窗口支持目录内搜索，快取面板支持跨常用目录搜索，可输入中文、全拼或拼音首字母。",
-      "预览中可以查找 PDF 文字、按原始分辨率复制图片，复制表格时保留单元格内的换行、引号和制表符。",
-      "支持快速重命名文件，以及单独预览和导出 ZIP 中选中的文件。"
+      "主窗口按 ⌘F 即可跨常用目录搜索，支持拼音和首字母。重命名或移动文件后，结果会自动更新。",
+      "在快捷窗口按住 ⌘ 查看目录编号，用 ⌘1 到 ⌘9 直达目录，⌘0 查看文件动态。",
+      "文件动态按时间分组。用 Tab 切换到常用目录，从快捷窗口打开的预览也不再被挡住。"
     ],
     "en": [
-      "Search the current folder or search across favorite folders in the Quick Panel, including by Pinyin or initials.",
-      "Find text in PDFs, copy images at full resolution, and preserve tabs, quotes and line breaks when copying table cells.",
-      "Rename files with a shortcut and preview or export individual files from ZIP archives."
+      "Press ⌘F in the main window to search across favorite folders by name, Pinyin, or initials. Results refresh after you rename or move a file.",
+      "Hold ⌘ in the Quick Panel to see folder numbers. Use ⌘1 through ⌘9 to jump to a folder or ⌘0 to open File Activity.",
+      "File Activity is grouped by time. Press Tab to switch back to folders. Previews now open above the Quick Panel."
     ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.19",
-  "build": "20261206.2210",
-  "publishedAt": "2026-12-06T14:16:14Z",
+  "version": "1.6.20",
+  "build": "20261207.0011",
+  "publishedAt": "2026-12-06T16:18:42Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.19",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.20",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.19/FileBox_v1.6.19_b20261206.2210.dmg",
-    "size": 6679664,
-    "sha256": "79f217dbf7d8bfbb0ffed2773be988d7fb3254b31f7995cf2c6ea47e61b93b1d"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.20/FileBox_v1.6.20_b20261207.0011.dmg",
+    "size": 6677820,
+    "sha256": "fb6b5c9d94bc141eb716af2250bb8c119cfb30c89299d93b06ead0809698ee99"
   },
   "summary": {
     "zh-Hans": [
-      "主窗口按 ⌘F 即可跨常用目录搜索，支持拼音和首字母。重命名或移动文件后，结果会自动更新。",
-      "在快捷窗口按住 ⌘ 查看目录编号，用 ⌘1 到 ⌘9 直达目录，⌘0 查看文件动态。",
-      "文件动态按时间分组。用 Tab 切换到常用目录，从快捷窗口打开的预览也不再被挡住。"
+      "快捷窗口右上角新增关闭按钮，快速点击顶栏时不再意外放大窗口。",
+      "优化目录列表的展开和收起动画，让标签和文件列表对齐。",
+      "恢复工具栏按钮的悬停反馈，减少切换导航项和后缀筛选时的闪烁。"
     ],
     "en": [
-      "Press ⌘F in the main window to search across favorite folders by name, Pinyin, or initials. Results refresh after you rename or move a file.",
-      "Hold ⌘ in the Quick Panel to see folder numbers. Use ⌘1 through ⌘9 to jump to a folder or ⌘0 to open File Activity.",
-      "File Activity is grouped by time. Press Tab to switch back to folders. Previews now open above the Quick Panel."
+      "The Quick Panel has a close button at the top right. Repeated clicks on its header no longer zoom the window.",
+      "The folder menu opens and closes more smoothly, and the tabs line up with the file list.",
+      "Toolbar buttons respond to the pointer again, with less flicker when switching sections or filtering by file extension."
     ]
   }
 }

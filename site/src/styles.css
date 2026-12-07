@@ -847,7 +847,6 @@ h3 {
   font-family: var(--font-mono);
   font-size: 0.81rem;
   line-height: 1.65;
-  white-space: pre;
 }
 
 /* Download Section */

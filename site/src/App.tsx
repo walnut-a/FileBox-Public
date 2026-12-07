@@ -103,7 +103,7 @@ function cliExamples(locale: Locale): CliExample[] {
       command: "filebox activity --all --path ~/Downloads --since 24h --path-only --limit 3",
       output: `/Users/alex/Downloads/bracket-v2.step
 /Users/alex/Downloads/bracket-v2.stl
-/Users/alex/Downloads/release-notes.pdf`
+/Users/alex/Downloads/notes.pdf`
     },
     {
       id: "stats",

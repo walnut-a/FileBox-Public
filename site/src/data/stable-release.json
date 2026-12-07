@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.20",
-  "build": "20261207.0011",
-  "publishedAt": "2026-12-06T16:18:42Z",
+  "version": "1.6.21",
+  "build": "20261207.1334",
+  "publishedAt": "2026-12-07T05:39:58Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.20",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.21",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.20/FileBox_v1.6.20_b20261207.0011.dmg",
-    "size": 6677820,
-    "sha256": "fb6b5c9d94bc141eb716af2250bb8c119cfb30c89299d93b06ead0809698ee99"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.21/FileBox_v1.6.21_b20261207.1334.dmg",
+    "size": 6917088,
+    "sha256": "0d4d1d48fc579ae230b50090a219a07ed69cc70a5b1d57af801b65201c99645f"
   },
   "summary": {
     "zh-Hans": [
-      "快捷窗口右上角新增关闭按钮，快速点击顶栏时不再意外放大窗口。",
-      "优化目录列表的展开和收起动画，让标签和文件列表对齐。",
-      "恢复工具栏按钮的悬停反馈，减少切换导航项和后缀筛选时的闪烁。"
+      "文件夹可按内部文件的最近更新时间排序，也可切换回创建或添加时间。",
+      "点击当前目录标题即可打开 Finder、复制路径或固定目录。未选中文件时也可以按 ⌘↩。",
+      "命令行工具新增增量查询、实时监听、搜索、目录快照对比和文件预览。"
     ],
     "en": [
-      "The Quick Panel has a close button at the top right. Repeated clicks on its header no longer zoom the window.",
-      "The folder menu opens and closes more smoothly, and the tabs line up with the file list.",
-      "Toolbar buttons respond to the pointer again, with less flicker when switching sections or filtering by file extension."
+      "Sort folders by the latest changes inside them, or switch to the date added or created.",
+      "Click the current folder name to open it in Finder, copy its path, or pin it. Press ⌘↩ with nothing selected to open the folder.",
+      "The CLI now supports incremental queries, live monitoring, search, directory snapshot comparisons, and file previews."
     ]
   }
 }

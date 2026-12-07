@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.21",
-  "build": "20261207.1334",
-  "publishedAt": "2026-12-07T05:39:58Z",
+  "version": "1.6.22",
+  "build": "20261208.0404",
+  "publishedAt": "2026-12-07T20:09:02Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.21",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.22",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.21/FileBox_v1.6.21_b20261207.1334.dmg",
-    "size": 6917088,
-    "sha256": "0d4d1d48fc579ae230b50090a219a07ed69cc70a5b1d57af801b65201c99645f"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.22/FileBox_v1.6.22_b20261208.0404.dmg",
+    "size": 6838038,
+    "sha256": "39a1333ed9910e498f72c9d520ca7ab8a8b848c181a00ee171aeb7fbbcd8365b"
   },
   "summary": {
     "zh-Hans": [
-      "文件夹可按内部文件的最近更新时间排序，也可切换回创建或添加时间。",
-      "点击当前目录标题即可打开 Finder、复制路径或固定目录。未选中文件时也可以按 ⌘↩。",
-      "命令行工具新增增量查询、实时监听、搜索、目录快照对比和文件预览。"
+      "文件动态可将内容相同的文件合并成一行，展开后可打开指定副本、复制路径或在 Finder 中定位。",
+      "长路径保留分叉目录和末级目录，快捷窗口只显示符合搜索条件的副本。",
+      "修复部分已删除文件仍显示为可用的问题。"
     ],
     "en": [
-      "Sort folders by the latest changes inside them, or switch to the date added or created.",
-      "Click the current folder name to open it in Finder, copy its path, or pin it. Press ⌘↩ with nothing selected to open the folder.",
-      "The CLI now supports incremental queries, live monitoring, search, directory snapshot comparisons, and file previews."
+      "Group identical files in Recent Activity. Expand a row to open a specific copy, copy its path, or reveal it in Finder.",
+      "Long paths show where folders diverge and the final folder. The quick panel only lists copies matching your search.",
+      "Fixed an issue where deleted files could still appear available."
     ]
   }
 }

@@ -1,0 +1,366 @@
+{
+  "commands": {
+    "activity": {
+      "argument": "",
+      "opensUI": false,
+      "options": [
+        "--ext",
+        "--type",
+        "--name",
+        "--exclude",
+        "--min-size",
+        "--max-size",
+        "--kind",
+        "--unique",
+        "--exists",
+        "--require-fresh",
+        "--folder",
+        "--creator",
+        "--path",
+        "--focused",
+        "--all",
+        "--from",
+        "--to",
+        "--since",
+        "--fields",
+        "--path-only",
+        "--null",
+        "--flat",
+        "--order",
+        "--limit",
+        "--after",
+        "--explain",
+        "--json"
+      ],
+      "responseFields": [
+        "events",
+        "groups",
+        "hasMore",
+        "nextCursor",
+        "coverage",
+        "indexCoverage"
+      ]
+    },
+    "diff": {
+      "argument": "",
+      "opensUI": false,
+      "options": [
+        "--path",
+        "--against",
+        "--json"
+      ],
+      "responseFields": [
+        "root",
+        "added",
+        "modified",
+        "deleted"
+      ]
+    },
+    "doctor": {
+      "argument": "",
+      "opensUI": false,
+      "options": [
+        "--json"
+      ],
+      "responseFields": [
+        "databaseReadable",
+        "schema",
+        "appRunning",
+        "roots",
+        "lastActivityAt",
+        "previewRegistered",
+        "indexCoverage"
+      ]
+    },
+    "folders": {
+      "argument": "",
+      "opensUI": false,
+      "options": [
+        "--check",
+        "--explain",
+        "--json"
+      ],
+      "responseFields": [
+        "folders",
+        "check",
+        "explanation"
+      ]
+    },
+    "info": {
+      "argument": "PATH",
+      "opensUI": false,
+      "options": [
+        "--explain",
+        "--require-fresh",
+        "--json"
+      ],
+      "responseFields": [
+        "path",
+        "exists",
+        "sizeBytes",
+        "modifiedAt",
+        "monitored",
+        "previewSupported",
+        "source",
+        "creator",
+        "project",
+        "writeBatchId"
+      ]
+    },
+    "preview": {
+      "argument": "PATH",
+      "opensUI": true,
+      "options": [
+        "--no-launch",
+        "--json"
+      ],
+      "responseFields": [
+        "action",
+        "path",
+        "appLaunched",
+        "status"
+      ]
+    },
+    "related": {
+      "argument": "PATH",
+      "opensUI": false,
+      "options": [
+        "--ext",
+        "--type",
+        "--name",
+        "--exclude",
+        "--min-size",
+        "--max-size",
+        "--kind",
+        "--unique",
+        "--exists",
+        "--require-fresh",
+        "--folder",
+        "--creator",
+        "--path",
+        "--focused",
+        "--all",
+        "--from",
+        "--to",
+        "--since",
+        "--fields",
+        "--path-only",
+        "--null",
+        "--limit",
+        "--explain",
+        "--json"
+      ],
+      "responseFields": [
+        "results",
+        "total",
+        "indexCoverage"
+      ]
+    },
+    "search": {
+      "argument": "QUERY",
+      "opensUI": false,
+      "options": [
+        "--ext",
+        "--type",
+        "--name",
+        "--exclude",
+        "--min-size",
+        "--max-size",
+        "--kind",
+        "--unique",
+        "--exists",
+        "--require-fresh",
+        "--folder",
+        "--creator",
+        "--path",
+        "--focused",
+        "--all",
+        "--from",
+        "--to",
+        "--since",
+        "--fields",
+        "--path-only",
+        "--null",
+        "--limit",
+        "--sort",
+        "--source",
+        "--explain",
+        "--json"
+      ],
+      "responseFields": [
+        "results",
+        "total",
+        "indexCoverage"
+      ]
+    },
+    "snapshot": {
+      "argument": "",
+      "opensUI": false,
+      "options": [
+        "--path",
+        "--json"
+      ],
+      "responseFields": [
+        "root",
+        "files"
+      ]
+    },
+    "stats": {
+      "argument": "",
+      "opensUI": false,
+      "options": [
+        "--ext",
+        "--type",
+        "--name",
+        "--exclude",
+        "--min-size",
+        "--max-size",
+        "--kind",
+        "--unique",
+        "--exists",
+        "--require-fresh",
+        "--folder",
+        "--creator",
+        "--path",
+        "--focused",
+        "--all",
+        "--from",
+        "--to",
+        "--since",
+        "--group-by",
+        "--explain",
+        "--json"
+      ],
+      "responseFields": [
+        "total",
+        "groups",
+        "indexCoverage"
+      ]
+    },
+    "wait": {
+      "argument": "",
+      "opensUI": false,
+      "options": [
+        "--ext",
+        "--type",
+        "--name",
+        "--exclude",
+        "--min-size",
+        "--max-size",
+        "--path",
+        "--file",
+        "--stable",
+        "--quiet",
+        "--count",
+        "--timeout",
+        "--null",
+        "--path-only",
+        "--json"
+      ],
+      "responseFields": [
+        "paths"
+      ]
+    },
+    "watch": {
+      "argument": "",
+      "opensUI": false,
+      "options": [
+        "--ext",
+        "--type",
+        "--name",
+        "--exclude",
+        "--min-size",
+        "--max-size",
+        "--kind",
+        "--unique",
+        "--exists",
+        "--require-fresh",
+        "--folder",
+        "--creator",
+        "--path",
+        "--focused",
+        "--all",
+        "--fields",
+        "--path-only",
+        "--null",
+        "--after",
+        "--wait-for-app",
+        "--count",
+        "--heartbeat",
+        "--timeout",
+        "--stable",
+        "--in-place",
+        "--explain",
+        "--json"
+      ],
+      "responseFields": [
+        "type",
+        "cursor",
+        "event",
+        "status"
+      ]
+    }
+  },
+  "durations": [
+    "s",
+    "m",
+    "h",
+    "d"
+  ],
+  "exitCodes": {
+    "0": "success",
+    "1": "store or runtime error",
+    "3": "app stopped",
+    "4": "path error",
+    "5": "timeout",
+    "6": "stale index",
+    "64": "invalid arguments"
+  },
+  "fields": [
+    "appearanceSource",
+    "availability",
+    "changeKind",
+    "creator",
+    "cursor",
+    "directory",
+    "exists",
+    "extension",
+    "fileCreatedAt",
+    "fileIdentity",
+    "fileMeta",
+    "fileName",
+    "firstSeenAt",
+    "folderId",
+    "id",
+    "isDirectory",
+    "kind",
+    "matchReason",
+    "modifiedAt",
+    "path",
+    "project",
+    "relativePath",
+    "sizeBytes",
+    "sizeLabel",
+    "timestamp",
+    "type",
+    "worktree",
+    "writeBatchId"
+  ],
+  "fileTypes": [
+    "archive",
+    "audio",
+    "code",
+    "document",
+    "image",
+    "model",
+    "video",
+    "other"
+  ],
+  "limits": {
+    "max": 10000,
+    "min": 1
+  },
+  "readOnly": true,
+  "schemaVersion": 1,
+  "tool": "filebox"
+}

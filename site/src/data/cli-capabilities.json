@@ -1,0 +1,49 @@
+{
+  "activityModes": [
+    "focused",
+    "all"
+  ],
+  "commands": [
+    "folders",
+    "activity",
+    "watch",
+    "search",
+    "info",
+    "wait",
+    "snapshot",
+    "diff",
+    "related",
+    "doctor",
+    "stats"
+  ],
+  "features": {
+    "boundedWatch": true,
+    "coverageCheck": true,
+    "cursorPagination": true,
+    "directorySnapshots": true,
+    "fieldSelection": true,
+    "fileFilters": true,
+    "flatOutput": true,
+    "folderFilter": true,
+    "inPlaceWatch": true,
+    "indexDiagnostics": true,
+    "nullDelimitedPaths": true,
+    "pathFilter": true,
+    "previewBridge": true,
+    "queryBoundCursors": true,
+    "spotlightSearch": true,
+    "timeRangeFilter": true,
+    "watchStream": true,
+    "writeBatchId": true
+  },
+  "readOnly": true,
+  "schemaVersion": 1,
+  "supportsCreatorFilter": true,
+  "tool": "filebox",
+  "uiCommands": [
+    "preview"
+  ],
+  "urlSchemes": [
+    "filebox"
+  ]
+}

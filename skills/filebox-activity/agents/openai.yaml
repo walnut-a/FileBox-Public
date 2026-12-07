@@ -1,0 +1,4 @@
+interface:
+  display_name: "FileBox 文件动态"
+  short_description: "查询 Mac 文件变化、比较目录快照，按指定周期整理文件夹报告"
+  default_prompt: "使用 $filebox-activity 检查指定文件夹的监控覆盖，汇总最近一天的变化并注明数据范围。"

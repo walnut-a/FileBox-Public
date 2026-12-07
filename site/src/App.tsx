@@ -12,19 +12,21 @@ import {
   TerminalSquare
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import cliCapabilities from "./data/cli-capabilities.json";
 import stableRelease from "./data/stable-release.json";
 
 type Locale = "zh" | "en";
 type Theme = "light" | "dark";
 type FeatureId = "activity" | "preview" | "quickPanel" | "folders";
 type FormatCategoryId = "all" | "cad" | "docs" | "code" | "archive";
-type CliExampleId = "activity" | "folders" | "capabilities";
+type CliExampleId = "activity" | "stats" | "watch" | "capabilities";
 
 const currentVersion = stableRelease.version;
 const directDownloadURL = stableRelease.asset?.url ?? "https://github.com/walnut-a/FileBox-Public/releases/latest";
 const assetSizeMB = stableRelease.asset?.size
   ? `${(stableRelease.asset.size / (1024 * 1024)).toFixed(1)} MB`
   : null;
+const skillURL = "https://github.com/walnut-a/FileBox-Public/tree/main/skills/filebox-activity";
 const cliDocsURL = "https://github.com/walnut-a/FileBox-Public/blob/main/docs/agent-cli-and-skill.md";
 const releaseURL = "https://github.com/walnut-a/FileBox-Public/releases";
 const releaseNotesURL = stableRelease.releaseNotesURL ?? releaseURL;
@@ -90,28 +92,39 @@ type SiteCopy = {
   footer: string;
 };
 
-const foldersOutput = JSON.stringify({
-  schemaVersion: 1,
-  generatedAt: "2026-12-02T10:42:00Z",
-  folders: [{
-    id: "builtin-downloads",
-    name: "Downloads",
-    path: "/Users/alex/Downloads",
-    source: "common",
-    monitoredByRecentActivity: true,
-    exists: true
-  }]
-}, null, 2);
+const capabilitiesOutput = JSON.stringify({ ...cliCapabilities, version: currentVersion }, null, 2);
 
-const capabilitiesOutput = JSON.stringify({
-  tool: "filebox",
-  version: currentVersion,
-  schemaVersion: 1,
-  commands: ["folders", "activity"],
-  activityModes: ["focused", "all"],
-  supportsCreatorFilter: true,
-  readOnly: true
-}, null, 2);
+function cliExamples(locale: Locale): CliExample[] {
+  const zh = locale === "zh";
+  return [
+    {
+      id: "activity",
+      label: zh ? "动态" : "Activity",
+      command: "filebox activity --all --path ~/Downloads --since 24h --path-only --limit 3",
+      output: `/Users/alex/Downloads/bracket-v2.step
+/Users/alex/Downloads/bracket-v2.stl
+/Users/alex/Downloads/release-notes.pdf`
+    },
+    {
+      id: "stats",
+      label: zh ? "统计" : "Stats",
+      command: "filebox stats --all --path ~/Downloads --since 24h --group-by extension",
+      output: "step\t8\nstl\t5\npdf\t2"
+    },
+    {
+      id: "watch",
+      label: zh ? "监听" : "Watch",
+      command: "filebox watch --all --path ~/Downloads --count 2 --timeout 60s --path-only",
+      output: "/Users/alex/Downloads/bracket-v3.step\n/Users/alex/Downloads/bracket-v3.stl"
+    },
+    {
+      id: "capabilities",
+      label: zh ? "能力" : "Features",
+      command: "filebox --capabilities --json",
+      output: capabilitiesOutput
+    }
+  ];
+}
 
 const copy: Record<Locale, SiteCopy> = {
   zh: {
@@ -216,31 +229,9 @@ const copy: Record<Locale, SiteCopy> = {
         body: "在设置开启后，直接选中 Finder 里的 STEP 或 Markdown 按空格即可直看。"
       }
     ],
-    cliTitle: "给终端与 AI Agent 的只读入口。",
-    cliLead:
-      "在「设置 → 高级 → 命令行工具」中安装 filebox CLI。它严格只读，只返回路径和文件动态，绝不删除、移动或修改你的任何文件。",
-    cliExamples: [
-      {
-        id: "activity",
-        label: "关注动态",
-        command: "filebox activity --focused --path-only --limit 3",
-        output: `/Users/alex/Downloads/bracket-v2.step
-/Users/alex/Projects/filebox/DESIGN.md
-/Users/alex/Downloads/release-notes.pdf`
-      },
-      {
-        id: "folders",
-        label: "常用目录",
-        command: "filebox folders --json",
-        output: foldersOutput
-      },
-      {
-        id: "capabilities",
-        label: "能力探针",
-        command: "filebox --capabilities --json",
-        output: capabilitiesOutput
-      }
-    ],
+    cliTitle: "让 AI 助手整理文件夹日报",
+    cliLead: "在「设置 → 高级 → 命令行工具」安装 FileBox CLI。按目录查询动态、统计文件类型，或对比两次快照。配合 Skill 和定时任务，每天整理一份报告。",
+    cliExamples: cliExamples("zh"),
     copyCommand: "复制命令",
     copied: "已复制",
     copyFailed: "复制失败",
@@ -353,31 +344,9 @@ const copy: Record<Locale, SiteCopy> = {
         body: "Enable in Settings so pressing Space in Finder opens FileBox preview."
       }
     ],
-    cliTitle: "A read-only entry point for terminals & Agents.",
-    cliLead:
-      "Install the filebox CLI from Settings → Advanced. It stays strictly read-only—returning paths and activity without ever modifying your files.",
-    cliExamples: [
-      {
-        id: "activity",
-        label: "Activity",
-        command: "filebox activity --focused --path-only --limit 3",
-        output: `/Users/alex/Downloads/bracket-v2.step
-/Users/alex/Projects/filebox/DESIGN.md
-/Users/alex/Downloads/release-notes.pdf`
-      },
-      {
-        id: "folders",
-        label: "Folders",
-        command: "filebox folders --json",
-        output: foldersOutput
-      },
-      {
-        id: "capabilities",
-        label: "Capabilities",
-        command: "filebox --capabilities --json",
-        output: capabilitiesOutput
-      }
-    ],
+    cliTitle: "Turn folder activity into a daily report",
+    cliLead: "Install the FileBox CLI in Settings → Advanced. Check recent changes, count files by type, or compare snapshots without editing your files. Pair the Skill with a scheduled task for a daily report.",
+    cliExamples: cliExamples("en"),
     copyCommand: "Copy",
     copied: "Copied",
     copyFailed: "Copy failed",
@@ -705,6 +674,10 @@ export default function App() {
           <div className="cli-copy">
             <h2>{text.cliTitle}</h2>
             <p>{text.cliLead}</p>
+            <div className="cli-links">
+              <a href={cliDocsURL}>{locale === "zh" ? "查看命令与日报示例" : "Commands & report guide"}</a>
+              <a href={skillURL}>{locale === "zh" ? "获取 Skill" : "Get the Skill"}</a>
+            </div>
 
             <div className="segmented-tabs cli-tabs" role="tablist" aria-label="CLI examples">
               {text.cliExamples.map((example) => (
@@ -731,7 +704,9 @@ export default function App() {
               </div>
               <code className="cli-command">
                 <span className="cli-prompt" aria-hidden="true">$</span>
-                {currentCli.command}
+                <span>{currentCli.command.split(" ").map((word, i) => (
+                  <span key={i}>{i > 0 && " "}<span className="cli-word">{word}</span></span>
+                ))}</span>
               </code>
               <CopyCommandButton key={currentCli.id} command={currentCli.command} text={text} />
             </div>

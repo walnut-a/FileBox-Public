@@ -712,6 +712,29 @@ h3 {
   gap: 14px;
 }
 
+.cli-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cli-links a {
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.cli-links a:hover {
+  color: var(--accent);
+}
+
+.cli-tabs .segmented-tab {
+  padding-inline: 10px;
+}
+
 .cli-tabs {
   margin-top: 8px;
   width: fit-content;
@@ -765,13 +788,12 @@ h3 {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   line-height: 1.5;
-  white-space: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
-.cli-command::-webkit-scrollbar {
-  display: none;
+.cli-word {
+  white-space: nowrap;
 }
 
 .cli-prompt {
@@ -809,15 +831,18 @@ h3 {
 }
 
 .cli-output {
+  max-height: 20rem;
+  overflow: auto;
   margin: 0;
   padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
-  overflow-x: auto;
 }
 
 .cli-output code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.81rem;

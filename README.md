@@ -44,18 +44,17 @@ FileBox 完全在本地运行，无需账号也不上传任何文件数据。
 
 安装 FileBox 后，可以在应用内打开 `设置` -> `高级` -> `命令行工具`，安装只读 FileBox CLI。它在终端里的命令名是 `filebox`。
 
-FileBox CLI 把已经配置好的常用目录和文件动态以结构化方式输出给终端、脚本、Raycast 或 AI Agent。它严格只读，不会删除、移动、重命名或修改你的任何文件。
-
-常用命令：
+想知道下载目录今天多了哪些文件，或让 AI 助手每天整理一份项目报告，可以先检查监控范围，再查询动态。命令行也支持搜索、等待导出、实时监听、对比目录快照和打开预览。
 
 ```bash
 filebox --capabilities --json
-filebox folders --json
-filebox activity --focused --json --limit 20
-filebox activity --focused --path-only --limit 10
+filebox --schema --json
+filebox folders --check "$HOME/Downloads" --json
+filebox activity --all --path "$HOME/Downloads" --since 24h --flat --json
+filebox stats --all --path "$HOME/Downloads" --since 24h --group-by extension --json
 ```
 
-更多示例见 [FileBox CLI 使用说明](./docs/agent-cli-and-skill.md)。
+[CLI 使用说明与日报示例](./docs/agent-cli-and-skill.md) · [安装 filebox-activity Skill](./skills/filebox-activity) · [命令和参数表](./docs/cli-schema.json)
 
 ## 这个仓库包含什么
 
@@ -66,9 +65,15 @@ filebox activity --focused --path-only --limit 10
 | [`docs/agent-cli-and-skill.md`](./docs/agent-cli-and-skill.md) | FileBox CLI 使用说明 |
 | [`scripts/check_no_secrets.sh`](./scripts/check_no_secrets.sh) | 公开仓库安全检查脚本 |
 
-## 维护检查
+## CLI 发版核对
 
-公开仓库提交或发布前运行：
+在 macOS 上用本次安装包内的 CLI 检查。默认使用 PATH 中的 `filebox`，也可以显式设置 `FILEBOX_CLI` 指向候选文件。版本号取自稳定版清单，导出文件不含本机目录或用户活动。
+
+1. 在更新清单前运行 `npm run sync:cli`，审阅命令及参数差异。若有变化，同步中英文官网示例、README、CLI 使用说明、Skill 和入口描述。用隔离目录实测变化的示例。
+2. 更新稳定版清单后，运行以下检查和官网构建。缺少 CLI 或版本、命令、参数不一致会阻止发布。没有 macOS 环境时可用 `npm run check` 做静态检查，发版仍须验证安装包。
+3. 部署后核对线上中英文示例、文档和 Skill 链接。已安装 Skill 的维护者先对比本机自定义内容，再同步两个文件并在新会话验证。
+
+发布前运行：
 
 ```bash
 npm run check:release
@@ -76,6 +81,7 @@ npm run check:release
 
 这会检查：
 
+- 实际 CLI 的版本、能力清单、参数表和公开示例
 - 官网资源和更新清单测试
 - 公开仓库内容结构
 - 公开文件中是否包含敏感凭据

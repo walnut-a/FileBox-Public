@@ -8,7 +8,9 @@
     "test": "node --test test/*.test.js",
     "check:secrets": "./scripts/check_no_secrets.sh",
     "check": "npm test && ./scripts/check_public_repo_clean.sh && npm run check:secrets",
-    "check:release": "npm run check"
+    "check:release": "npm run check:cli && npm run check",
+    "sync:cli": "node scripts/cli-contract.js --write",
+    "check:cli": "node scripts/cli-contract.js"
   },
   "license": "MIT",
   "engines": {

@@ -1,27 +1,25 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.23",
-  "build": "20261208.2045",
-  "publishedAt": "2026-12-08T12:50:40Z",
+  "version": "1.6.24",
+  "build": "20261208.2119",
+  "publishedAt": "2026-12-08T13:24:33Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.23",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.24",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.23/FileBox_v1.6.23_b20261208.2045.dmg",
-    "size": 6838965,
-    "sha256": "8161402e81cd0e7617279cdcd9799df505ddbd5aa1d8f5e6bd60690946b1327c"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.24/FileBox_v1.6.24_b20261208.2119.dmg",
+    "size": 6851566,
+    "sha256": "09f24af78ee6dad5e4932ac54a51479e405ff89d10aefa699767359f05f1e165"
   },
   "summary": {
     "zh-Hans": [
-      "文件动态中，已删除文件和过程文件的隐藏提示移到了列表底部。",
-      "同一文件的多位置标记只在悬停或展开时高亮。",
-      "更换默认打开应用后，文件图标会随之刷新。部分空白文档图标也会显示对应应用的标记。"
+      "升级到本版仍需手动安装一次。此后可在「关于 FileBox」里点击「立即更新并重启」。",
+      "更新时自动下载并验证安装包。新版启动失败时，FileBox 会尝试恢复旧版。"
     ],
     "en": [
-      "In Recent Activity, notices for hidden deleted files and intermediate files now appear at the bottom of the list.",
-      "Location badges are highlighted only on hover or when expanded.",
-      "File icons refresh when you change the default app. Some generic document icons now show the associated app badge."
+      "Install this release manually once. For future updates, choose Update and Restart in About FileBox.",
+      "FileBox downloads and verifies the update, then tries to restore the previous version if the new app fails to launch."
     ]
   }
 }

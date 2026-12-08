@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.22",
-  "build": "20261208.0404",
-  "publishedAt": "2026-12-07T20:09:02Z",
+  "version": "1.6.23",
+  "build": "20261208.2045",
+  "publishedAt": "2026-12-08T12:50:40Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.22",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.23",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.22/FileBox_v1.6.22_b20261208.0404.dmg",
-    "size": 6838038,
-    "sha256": "39a1333ed9910e498f72c9d520ca7ab8a8b848c181a00ee171aeb7fbbcd8365b"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.23/FileBox_v1.6.23_b20261208.2045.dmg",
+    "size": 6838965,
+    "sha256": "8161402e81cd0e7617279cdcd9799df505ddbd5aa1d8f5e6bd60690946b1327c"
   },
   "summary": {
     "zh-Hans": [
-      "文件动态可将内容相同的文件合并成一行，展开后可打开指定副本、复制路径或在 Finder 中定位。",
-      "长路径保留分叉目录和末级目录，快捷窗口只显示符合搜索条件的副本。",
-      "修复部分已删除文件仍显示为可用的问题。"
+      "文件动态中，已删除文件和过程文件的隐藏提示移到了列表底部。",
+      "同一文件的多位置标记只在悬停或展开时高亮。",
+      "更换默认打开应用后，文件图标会随之刷新。部分空白文档图标也会显示对应应用的标记。"
     ],
     "en": [
-      "Group identical files in Recent Activity. Expand a row to open a specific copy, copy its path, or reveal it in Finder.",
-      "Long paths show where folders diverge and the final folder. The quick panel only lists copies matching your search.",
-      "Fixed an issue where deleted files could still appear available."
+      "In Recent Activity, notices for hidden deleted files and intermediate files now appear at the bottom of the list.",
+      "Location badges are highlighted only on hover or when expanded.",
+      "File icons refresh when you change the default app. Some generic document icons now show the associated app badge."
     ]
   }
 }

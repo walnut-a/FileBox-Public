@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.26",
-  "build": "20261210.0400",
-  "publishedAt": "2026-12-09T20:04:41Z",
+  "version": "1.6.27",
+  "build": "20261210.0419",
+  "publishedAt": "2026-12-09T20:24:27Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.26",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.27",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.26/FileBox_v1.6.26_b20261210.0400.dmg",
-    "size": 6856269,
-    "sha256": "fc825f7edbe959ac38622540e68bbbaff2dd742e9cf83c8107059a4e7d44bb26"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.27/FileBox_v1.6.27_b20261210.0419.dmg",
+    "size": 6863049,
+    "sha256": "248fb1f8dc06444967d70d64c33fbef4d90cd3e3f27e967a5be841aa22968294"
   },
   "summary": {
     "zh-Hans": [
-      "在独立弹窗中对比版本、阅读更新说明并查看下载进度。",
-      "选择“稍后”后再次打开会检查最新版本；同版本更新会显示两个构建号。"
+      "修复设置页展开排除规则时的内容重叠，统一固定常用目录弹窗的样式。",
+      "高级设置可显示 CLI 链接指向的位置，并可更新指向其他 FileBox 副本的链接。"
     ],
     "en": [
-      "Compare versions, read release notes, and follow download progress in a dedicated update window.",
-      "Reopening after choosing Later checks for the latest release. Updates within the same version show both build numbers."
+      "Fixed overlapping content when expanding exclusion rules in Settings and refreshed the Pin Folder dialog.",
+      "Advanced settings now show where the CLI link points and can update a link to another FileBox copy."
     ]
   }
 }

@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.24",
-  "build": "20261208.2119",
-  "publishedAt": "2026-12-08T13:24:33Z",
+  "version": "1.6.25",
+  "build": "20261209.2006",
+  "publishedAt": "2026-12-09T12:12:11Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.24",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.25",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.24/FileBox_v1.6.24_b20261208.2119.dmg",
-    "size": 6851566,
-    "sha256": "09f24af78ee6dad5e4932ac54a51479e405ff89d10aefa699767359f05f1e165"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.25/FileBox_v1.6.25_b20261209.2006.dmg",
+    "size": 6847289,
+    "sha256": "822eee68c87870a55a8fe2ffd1cd3d42d507d1278e06eecd4badcb63d4ce6456"
   },
   "summary": {
     "zh-Hans": [
-      "升级到本版仍需手动安装一次。此后可在「关于 FileBox」里点击「立即更新并重启」。",
-      "更新时自动下载并验证安装包。新版启动失败时，FileBox 会尝试恢复旧版。"
+      "修复后台扫描繁忙时，主窗口文件预览长时间等待的问题。",
+      "预览栏在后台读取文件信息，并复用 CNC 文件的识别结果。"
     ],
     "en": [
-      "Install this release manually once. For future updates, choose Update and Restart in About FileBox.",
-      "FileBox downloads and verifies the update, then tries to restore the previous version if the new app fails to launch."
+      "Fixed a long wait for file previews in the main window during background scans.",
+      "The preview pane reads file metadata in the background and reuses the detected format for CNC files."
     ]
   }
 }

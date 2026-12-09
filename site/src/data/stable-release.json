@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.25",
-  "build": "20261209.2006",
-  "publishedAt": "2026-12-09T12:12:11Z",
+  "version": "1.6.26",
+  "build": "20261210.0400",
+  "publishedAt": "2026-12-09T20:04:41Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.25",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.26",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.25/FileBox_v1.6.25_b20261209.2006.dmg",
-    "size": 6847289,
-    "sha256": "822eee68c87870a55a8fe2ffd1cd3d42d507d1278e06eecd4badcb63d4ce6456"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.26/FileBox_v1.6.26_b20261210.0400.dmg",
+    "size": 6856269,
+    "sha256": "fc825f7edbe959ac38622540e68bbbaff2dd742e9cf83c8107059a4e7d44bb26"
   },
   "summary": {
     "zh-Hans": [
-      "修复后台扫描繁忙时，主窗口文件预览长时间等待的问题。",
-      "预览栏在后台读取文件信息，并复用 CNC 文件的识别结果。"
+      "在独立弹窗中对比版本、阅读更新说明并查看下载进度。",
+      "选择“稍后”后再次打开会检查最新版本；同版本更新会显示两个构建号。"
     ],
     "en": [
-      "Fixed a long wait for file previews in the main window during background scans.",
-      "The preview pane reads file metadata in the background and reuses the detected format for CNC files."
+      "Compare versions, read release notes, and follow download progress in a dedicated update window.",
+      "Reopening after choosing Later checks for the latest release. Updates within the same version show both build numbers."
     ]
   }
 }

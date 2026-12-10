@@ -15,11 +15,11 @@
   "summary": {
     "zh-Hans": [
       "修复应用内更新停在“正在验证应用”、旧进程无法退出的问题。",
-      "从 1.6.26 或 1.6.27 升级时若已卡住，请退出 FileBox，使用本版 DMG 替换旧版。"
+      "本次升级请下载 DMG，退出 FileBox，再将镜像里的 FileBox 拖到“应用程序”并选择替换。"
     ],
     "en": [
       "Fixed in-app updates getting stuck during verification while waiting for FileBox to quit.",
-      "If an update from 1.6.26 or 1.6.27 is stuck, quit FileBox and install this release using the DMG."
+      "To install this update, download the DMG, quit FileBox, then drag FileBox into Applications and choose Replace."
     ]
   }
 }

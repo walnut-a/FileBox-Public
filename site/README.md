@@ -26,7 +26,9 @@ Cloudflare Pages 输出目录为 `dist`，配置见 [`wrangler.toml`](./wrangler
 - DMG 字节大小和 SHA-256
 - 中英文更新摘要
 
-`npm run build` 会把它原样复制到：
+1.6.28（构建号 `20261210.1229`）采用一次性手动升级。构建时，客户端清单会省略 `asset`，并将 `downloadPageURL` 指向同一份正式 DMG。官网使用源文件中的 DMG 地址和大小。其他构建继续原样发布清单。
+
+客户端清单的构建输出路径为
 
 ```text
 dist/updates/stable.json

@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.27",
-  "build": "20261210.0419",
-  "publishedAt": "2026-12-09T20:24:27Z",
+  "version": "1.6.28",
+  "build": "20261210.1229",
+  "publishedAt": "2026-12-10T04:36:52Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.27",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.28",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.27/FileBox_v1.6.27_b20261210.0419.dmg",
-    "size": 6863049,
-    "sha256": "248fb1f8dc06444967d70d64c33fbef4d90cd3e3f27e967a5be841aa22968294"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.28/FileBox_v1.6.28_b20261210.1229.dmg",
+    "size": 6863438,
+    "sha256": "3a9c0c42aa514e8f838ed5a572314fb4fbe5272fc39d0bad0c93705d9687a737"
   },
   "summary": {
     "zh-Hans": [
-      "修复设置页展开排除规则时的内容重叠，统一固定常用目录弹窗的样式。",
-      "高级设置可显示 CLI 链接指向的位置，并可更新指向其他 FileBox 副本的链接。"
+      "修复应用内更新停在“正在验证应用”、旧进程无法退出的问题。",
+      "从 1.6.26 或 1.6.27 升级时若已卡住，请退出 FileBox，使用本版 DMG 替换旧版。"
     ],
     "en": [
-      "Fixed overlapping content when expanding exclusion rules in Settings and refreshed the Pin Folder dialog.",
-      "Advanced settings now show where the CLI link points and can update a link to another FileBox copy."
+      "Fixed in-app updates getting stuck during verification while waiting for FileBox to quit.",
+      "If an update from 1.6.26 or 1.6.27 is stuck, quit FileBox and install this release using the DMG."
     ]
   }
 }

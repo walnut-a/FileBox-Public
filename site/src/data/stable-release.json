@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.29",
-  "build": "20261210.1304",
-  "publishedAt": "2026-12-10T05:07:18Z",
+  "version": "1.6.30",
+  "build": "20261211.0218",
+  "publishedAt": "2026-12-10T18:25:15Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.29",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.30",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.29/FileBox_v1.6.29_b20261210.1304.dmg",
-    "size": 6865817,
-    "sha256": "83ae926d886e15eb272ed26b38c37cfccd8b3ea0c77caac04285ce9e2705e96f"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.30/FileBox_v1.6.30_b20261211.0218.dmg",
+    "size": 6868541,
+    "sha256": "fffcdd0d7984a3db325b458ee6c69d7ca8b478390433db3b41e3a5893f04822a"
   },
   "summary": {
     "zh-Hans": [
-      "更新弹窗打开时，设置窗口会暂时禁用全屏按钮。关闭弹窗后即可恢复缩放。",
-      "更新提示打开时，可以直接从 Dock 退出 FileBox。",
-      "仍在使用 1.6.26 或 1.6.27？请从发布说明下载 DMG，退出 FileBox 后手动替换。"
+      "预览栏可随窗口宽度放大，文件列表至少保留 420 pt。",
+      "列表里的长文件名支持换行，选中后显示全名。",
+      "1.6.29 及更早版本请下载 DMG 手动升级一次。"
     ],
     "en": [
-      "The Settings window disables its full-screen button while an update sheet is open and restores it when the sheet closes.",
-      "You can quit FileBox from the Dock while the update prompt is open.",
-      "Using 1.6.26 or 1.6.27? Download the DMG from the release notes, quit FileBox, and replace the app manually."
+      "Widen the preview as the window grows. The file list keeps at least 420 pt.",
+      "Long filenames wrap in the list. Select a file to see its full name.",
+      "On 1.6.29 or earlier, download the DMG for a one-time manual upgrade."
     ]
   }
 }

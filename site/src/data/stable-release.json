@@ -1,25 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.28",
-  "build": "20261210.1229",
-  "publishedAt": "2026-12-10T04:36:52Z",
+  "version": "1.6.29",
+  "build": "20261210.1304",
+  "publishedAt": "2026-12-10T05:07:18Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.28",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.29",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.28/FileBox_v1.6.28_b20261210.1229.dmg",
-    "size": 6863438,
-    "sha256": "3a9c0c42aa514e8f838ed5a572314fb4fbe5272fc39d0bad0c93705d9687a737"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.29/FileBox_v1.6.29_b20261210.1304.dmg",
+    "size": 6865817,
+    "sha256": "83ae926d886e15eb272ed26b38c37cfccd8b3ea0c77caac04285ce9e2705e96f"
   },
   "summary": {
     "zh-Hans": [
-      "修复应用内更新停在“正在验证应用”、旧进程无法退出的问题。",
-      "本次升级请下载 DMG，退出 FileBox，再将镜像里的 FileBox 拖到“应用程序”并选择替换。"
+      "更新弹窗打开时，设置窗口会暂时禁用全屏按钮。关闭弹窗后即可恢复缩放。",
+      "更新提示打开时，可以直接从 Dock 退出 FileBox。",
+      "仍在使用 1.6.26 或 1.6.27？请从发布说明下载 DMG，退出 FileBox 后手动替换。"
     ],
     "en": [
-      "Fixed in-app updates getting stuck during verification while waiting for FileBox to quit.",
-      "To install this update, download the DMG, quit FileBox, then drag FileBox into Applications and choose Replace."
+      "The Settings window disables its full-screen button while an update sheet is open and restores it when the sheet closes.",
+      "You can quit FileBox from the Dock while the update prompt is open.",
+      "Using 1.6.26 or 1.6.27? Download the DMG from the release notes, quit FileBox, and replace the app manually."
     ]
   }
 }

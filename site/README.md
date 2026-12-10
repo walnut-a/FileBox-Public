@@ -26,27 +26,30 @@ Cloudflare Pages 输出目录为 `dist`，配置见 [`wrangler.toml`](./wrangler
 - DMG 字节大小和 SHA-256
 - 中英文更新摘要
 
-1.6.28（构建号 `20261210.1229`）采用一次性手动升级。构建时，客户端清单会省略 `asset`，并将 `downloadPageURL` 指向同一份正式 DMG。官网使用源文件中的 DMG 地址和大小。其他构建继续原样发布清单。
+每次构建从同一份版本源生成两份清单。兼容行为取决于客户端请求的地址，发布新版本或新构建时继续沿用。
 
-客户端清单的构建输出路径为
+| 地址 | 客户端行为 |
+| --- | --- |
+| `/updates/stable.json` | 手动下载。省略 `asset`，`downloadPageURL` 直接指向本次发布的 DMG。 |
+| `/updates/stable-auto.json` | 自动更新。提供完整版本源，包含 DMG 地址、字节数和 SHA-256。 |
 
-```text
-dist/updates/stable.json
-```
+已发布的 1.6.28 和 1.6.29 也使用旧地址。用户手动安装采用新地址的客户端后，后续更新可在应用内完成。官网继续使用源文件中的 DMG 地址和大小。
 
-Cloudflare Pages 通过 [`public/_headers`](./public/_headers) 为这个地址设置 JSON 类型和重新验证缓存策略。部署前执行：
+两个地址通过 [响应头配置](./public/_headers) 返回 JSON 并要求重新验证缓存。在公开仓库根目录运行以下命令，回归测试会模拟连续发版并核对两个构建产物。
 
 ```bash
 npm test
-npm run build
-jq . dist/updates/stable.json
+npm run site:build
+jq . site/dist/updates/{stable,stable-auto}.json
 ```
 
-部署后验证生产地址返回 JSON，而不是单页应用 fallback：
+部署后检查生产地址和实际安装包。
 
 ```bash
-curl -fsSI https://getfilebox.app/updates/stable.json
-curl -fsS https://getfilebox.app/updates/stable.json | jq .
+for name in stable stable-auto; do
+  curl -fsSI "https://getfilebox.app/updates/$name.json"
+  curl -fsS "https://getfilebox.app/updates/$name.json" | jq .
+done
 ```
 
 ## Cloudflare 部署

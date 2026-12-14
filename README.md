@@ -18,6 +18,7 @@ FileBox 是一个本地优先的原生 macOS 文件工作台，把常用目录�
 
 - 使用 1.6.30 或更高版本时，在「设置 → 关于 FileBox」中检查更新，选择「立即更新并重启」。FileBox 会自动下载、校验并安装更新。
 - 使用 1.6.29 或更早版本时，请先退出 FileBox，打开新版 DMG，将 FileBox 拖入「应用程序」并替换旧版。下次即可在应用内更新。
+- 从 1.6.33 开始，FileBox 使用 Sparkle 验证并安装更新。后台检查只显示红点。通过 Sparkle 升级后不再自动回退。如需恢复，请备份重要数据并退出 FileBox，从[历史版本](https://github.com/walnut-a/FileBox-Public/releases)下载之前的 DMG，拖回原安装位置并替换。降级不会自动恢复旧版数据格式。
 
 FileBox 完全在本地运行，无需账号也不上传任何文件数据。
 

@@ -26,21 +26,23 @@ Cloudflare Pages 输出目录为 `dist`，配置见 [`wrangler.toml`](./wrangler
 - DMG 字节大小和 SHA-256
 - 中英文更新摘要
 
-每次构建从同一份版本源生成两份清单。兼容行为取决于客户端请求的地址，发布新版本或新构建时继续沿用。
+发布时从同一份版本源生成签名的 Sparkle 清单和两份旧版 JSON。三份清单里的版本、构建号和下载目标要一致。
 
-| 地址 | 客户端行为 |
-| --- | --- |
-| `/updates/stable.json` | 手动下载。省略 `asset`，`downloadPageURL` 直接指向本次发布的 DMG。 |
-| `/updates/stable-auto.json` | 自动更新。提供完整版本源，包含 DMG 地址、字节数和 SHA-256。 |
+| 地址 | 对应客户端 | 用途 |
+| --- | --- | --- |
+| `/updates/stable.json` | 1.6.29 及更早版本 | 手动下载。省略 `asset`，`downloadPageURL` 直接指向当版 DMG。 |
+| `/updates/stable-auto.json` | 1.6.30 至 1.6.32 | 保留原有更新助手需要的 DMG 地址、字节数和 SHA-256。 |
+| `/appcast.xml` | 1.6.33 及以后版本 | Sparkle 验证清单和安装包的签名，在用户确认后安装。 |
 
-已发布的 1.6.28 和 1.6.29 也使用旧地址。用户手动安装采用新地址的客户端后，后续更新可在应用内完成。官网继续使用源文件中的 DMG 地址和大小。
+每次发布都要用最终 DMG 和同一份版本源重新生成 `public/appcast.xml`。签名在发版 Mac 上完成，网站构建只复制 XML 并导出两份 JSON。不要编辑已签名 XML 的空格、换行或注释。三个地址都通过[响应头配置](./public/_headers)要求重新验证缓存。
 
-两个地址通过 [响应头配置](./public/_headers) 返回 JSON 并要求重新验证缓存。在公开仓库根目录运行以下命令，回归测试会模拟连续发版并核对两个构建产物。
+在公开仓库根目录检查构建产物。测试会模拟连续发布，验证两份 JSON 的兼容性。
 
 ```bash
 npm test
 npm run site:build
 jq . site/dist/updates/{stable,stable-auto}.json
+cmp site/public/appcast.xml site/dist/appcast.xml
 ```
 
 部署后检查生产地址和实际安装包。
@@ -50,6 +52,7 @@ for name in stable stable-auto; do
   curl -fsSI "https://getfilebox.app/updates/$name.json"
   curl -fsS "https://getfilebox.app/updates/$name.json" | jq .
 done
+curl -fsS https://getfilebox.app/appcast.xml | cmp - site/public/appcast.xml
 ```
 
 ## Cloudflare 部署

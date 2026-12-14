@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.32",
-  "build": "20261214.1951",
-  "publishedAt": "2026-12-14T12:12:48Z",
+  "version": "1.6.33",
+  "build": "20261215.0203",
+  "publishedAt": "2026-12-14T18:19:23Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.32",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.33",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.32/FileBox_v1.6.32_b20261214.1951.dmg",
-    "size": 10276373,
-    "sha256": "e7eab46613c5e297bade9480dde56f623107b985fbf98607680d6c57ca7f683f"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.33/FileBox_v1.6.33_b20261215.0203.dmg",
+    "size": 10933385,
+    "sha256": "17e166e8c2f314a1b43cbeeeec8c493c5203148d7ee88e5ef2737986591b1d29"
   },
   "summary": {
     "zh-Hans": [
-      "本地 STEP 与 BREP 默认启用原生 CAD 加速。解析失败自动切换到兼容预览，已手动关闭的用户保留原选择。",
-      "STEP 预览统一采用 Z 轴向上。JSON、JSONL 和 Markdown 自动刷新时保留显示模式。",
-      "1.6.29 及更早版本请下载 DMG 手动升级一次。"
+      "改用 Sparkle 安装更新。后台检查只显示红点，确认后才下载安装包。",
+      "修复检查超时后重试失效和 Markdown 源码刷新时偶发崩溃。",
+      "设置中增加「历史版本」。新版启动失败不再自动回退，恢复方法见发布说明。"
     ],
     "en": [
-      "Local STEP and BREP files use native acceleration by default, with automatic fallback. Your previous opt-out is preserved.",
-      "STEP previews use Z up. JSON, JSONL and Markdown keep their display mode on refresh.",
-      "On 1.6.29 or earlier, download the DMG for a one-time manual upgrade."
+      "Sparkle now installs updates. Background checks only show a badge. Downloads start when you confirm.",
+      "Fixed retries after a timeout and a crash when refreshing Markdown source.",
+      "Previous Versions is available in Settings. Automatic rollback has been removed. See the release notes for recovery steps."
     ]
   }
 }

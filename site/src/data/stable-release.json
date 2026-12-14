@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.31",
-  "build": "20261214.0956",
-  "publishedAt": "2026-12-14T02:59:22Z",
+  "version": "1.6.32",
+  "build": "20261214.1951",
+  "publishedAt": "2026-12-14T12:12:48Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.31",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.32",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.31/FileBox_v1.6.31_b20261214.0956.dmg",
-    "size": 10437702,
-    "sha256": "8b1f53400361ec99a859f13e358d800a8016f223022b03210483a577c35d6211"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.32/FileBox_v1.6.32_b20261214.1951.dmg",
+    "size": 10276373,
+    "sha256": "e7eab46613c5e297bade9480dde56f623107b985fbf98607680d6c57ca7f683f"
   },
   "summary": {
     "zh-Hans": [
-      "在「设置 → 文件预览 → 3D 与 CAD 模型」中开启原生 CAD 加速（实验性），重新打开本地 STEP 或 BREP 即可更早操作。默认关闭，解析失败自动回退。",
-      "大文件夹搜索和多种预览更快。修复了关闭主窗口时可能崩溃的问题。",
+      "本地 STEP 与 BREP 默认启用原生 CAD 加速。解析失败自动切换到兼容预览，已手动关闭的用户保留原选择。",
+      "STEP 预览统一采用 Z 轴向上。JSON、JSONL 和 Markdown 自动刷新时保留显示模式。",
       "1.6.29 及更早版本请下载 DMG 手动升级一次。"
     ],
     "en": [
-      "Enable Native CAD Acceleration (Experimental) in Settings → File Preview → 3D & CAD Models. Reopen a local STEP or BREP file to interact sooner. It is off by default and falls back automatically.",
-      "Faster folder search and file previews. Fixed a crash when closing the main window.",
+      "Local STEP and BREP files use native acceleration by default, with automatic fallback. Your previous opt-out is preserved.",
+      "STEP previews use Z up. JSON, JSONL and Markdown keep their display mode on refresh.",
       "On 1.6.29 or earlier, download the DMG for a one-time manual upgrade."
     ]
   }

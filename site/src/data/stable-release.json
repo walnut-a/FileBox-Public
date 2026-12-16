@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.36",
-  "build": "20261216.2225",
-  "publishedAt": "2026-12-16T14:49:01Z",
+  "version": "1.6.37",
+  "build": "20261217.0229",
+  "publishedAt": "2026-12-16T19:32:33Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.36",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.37",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.36/FileBox_v1.6.36_b20261216.2225.dmg",
-    "size": 11087282,
-    "sha256": "0e4dc21aac711f4740f834b49d6d2e0793375aa333d437d7c3c7e3000355d39f"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.37/FileBox_v1.6.37_b20261217.0229.dmg",
+    "size": 11110989,
+    "sha256": "c69d309b4f0b186657610e8d6ad22d75785251be0f61aafce3b3da2506f99242"
   },
   "summary": {
     "zh-Hans": [
-      "设置和侧栏统一使用「常用目录」。主窗口标题与文件名对齐，快捷窗口的标签与文件行也对齐了。",
-      "文件动态会跳过带有 macOS 隐藏标记的临时文件，保留已有记录。",
-      "已删除数量跟随文件格式筛选，没有匹配项时隐藏提示。"
+      "打开大型演示文稿时，预览区会显示加载提示和等待时间。",
+      "预览窄栏为文件名和金额留出更多空间。压缩包筛选显示匹配数，字幕搜索高亮匹配内容。",
+      "视频无法预览时可以用默认应用打开。默认目录仍可在「通用」中更改。"
     ],
     "en": [
-      "Settings and the sidebar now use Common Folders. Titles and file rows line up in the main window and quick panel.",
-      "File Activity skips new events for files marked as hidden by macOS and keeps existing records.",
-      "Deleted counts follow the selected file type. The prompt disappears when no deleted files match."
+      "Large presentations show a loading indicator and elapsed time while the first slide is prepared.",
+      "Narrow previews make more room for filenames and amounts. Archive filters show match counts, and subtitle searches highlight matches.",
+      "Open unsupported videos in the default app. The default folder can still be changed in General settings."
     ]
   }
 }

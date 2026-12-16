@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "channel": "stable",
   "version": "1.6.37",
-  "build": "20261217.0229",
+  "build": "20261217.0337",
   "publishedAt": "2026-12-16T19:32:33Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
   "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.37",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.37/FileBox_v1.6.37_b20261217.0229.dmg",
-    "size": 11110989,
-    "sha256": "c69d309b4f0b186657610e8d6ad22d75785251be0f61aafce3b3da2506f99242"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.37/FileBox_v1.6.37_b20261217.0337.dmg",
+    "size": 11110506,
+    "sha256": "60efd21d123b16c6c1190a1cffac84b860f8b77a2dbb6107b5c8e4a5ba9955ac"
   },
   "summary": {
     "zh-Hans": [
       "打开大型演示文稿时，预览区会显示加载提示和等待时间。",
       "预览窄栏为文件名和金额留出更多空间。压缩包筛选显示匹配数，字幕搜索高亮匹配内容。",
-      "视频无法预览时可以用默认应用打开。默认目录仍可在「通用」中更改。"
+      "修正了多账户共用一台 Mac 时的程序访问权限。视频无法预览时可用默认应用打开。"
     ],
     "en": [
       "Large presentations show a loading indicator and elapsed time while the first slide is prepared.",
       "Narrow previews make more room for filenames and amounts. Archive filters show match counts, and subtitle searches highlight matches.",
-      "Open unsupported videos in the default app. The default folder can still be changed in General settings."
+      "This build restores access for other accounts on a shared Mac. Unsupported videos can open in the default app."
     ]
   }
 }

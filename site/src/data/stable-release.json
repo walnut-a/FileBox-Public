@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.37",
-  "build": "20261217.0337",
-  "publishedAt": "2026-12-16T19:32:33Z",
+  "version": "1.6.38",
+  "build": "20261218.0159",
+  "publishedAt": "2026-12-17T18:18:56Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.37",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.38",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.37/FileBox_v1.6.37_b20261217.0337.dmg",
-    "size": 11110506,
-    "sha256": "60efd21d123b16c6c1190a1cffac84b860f8b77a2dbb6107b5c8e4a5ba9955ac"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.38/FileBox_v1.6.38_b20261218.0159.dmg",
+    "size": 11280409,
+    "sha256": "01b6c4523bdfd4f4b0976a34ce66f23bacfe4dbad20c0ffb38353c5d72a120f1"
   },
   "summary": {
     "zh-Hans": [
-      "打开大型演示文稿时，预览区会显示加载提示和等待时间。",
-      "预览窄栏为文件名和金额留出更多空间。压缩包筛选显示匹配数，字幕搜索高亮匹配内容。",
-      "修正了多账户共用一台 Mac 时的程序访问权限。视频无法预览时可用默认应用打开。"
+      "长文件名优先保留版本号，文件动态中的同名文件会标明不同的来源目录。",
+      "快捷搜索跨目录沿用类型筛选。压缩包和表格预览尽量保留搜索命中的文字。",
+      "修复部分未声明编码的 UTF-8 网页在预览、查看源码和复制时出现中文乱码的问题。"
     ],
     "en": [
-      "Large presentations show a loading indicator and elapsed time while the first slide is prepared.",
-      "Narrow previews make more room for filenames and amounts. Archive filters show match counts, and subtitle searches highlight matches.",
-      "This build restores access for other accounts on a shared Mac. Unsupported videos can open in the default app."
+      "Long filenames keep version numbers visible. File Activity distinguishes identically named files by their parent folders.",
+      "Quick search respects type filters across folders. Archive and table previews keep matching text in view.",
+      "Chinese text now displays correctly in previews, source view and copied text for UTF-8 HTML files without an encoding declaration."
     ]
   }
 }

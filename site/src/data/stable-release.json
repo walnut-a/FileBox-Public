@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.38",
-  "build": "20261218.0159",
-  "publishedAt": "2026-12-17T18:18:56Z",
+  "version": "1.6.39",
+  "build": "20261218.1918",
+  "publishedAt": "2026-12-18T11:32:15Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.38",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.39",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.38/FileBox_v1.6.38_b20261218.0159.dmg",
-    "size": 11280409,
-    "sha256": "01b6c4523bdfd4f4b0976a34ce66f23bacfe4dbad20c0ffb38353c5d72a120f1"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.39/FileBox_v1.6.39_b20261218.1918.dmg",
+    "size": 11234718,
+    "sha256": "ce723727ebbba457e275182ab650c249f264043c791aaebb75a7d16a96062830"
   },
   "summary": {
     "zh-Hans": [
-      "长文件名优先保留版本号，文件动态中的同名文件会标明不同的来源目录。",
-      "快捷搜索跨目录沿用类型筛选。压缩包和表格预览尽量保留搜索命中的文字。",
-      "修复部分未声明编码的 UTF-8 网页在预览、查看源码和复制时出现中文乱码的问题。"
+      "把文件拖到常用目录即可移动，按住 ⌥ 再松手即可复制。主窗口和快捷窗口都支持。",
+      "按 ⇧⌘G 粘贴路径即可定位文件。临时访问的目录不会自动加入文件动态。",
+      "重新打开 FileBox 后，文件动态会自动补录退出期间在记录范围内新增的文件。"
     ],
     "en": [
-      "Long filenames keep version numbers visible. File Activity distinguishes identically named files by their parent folders.",
-      "Quick search respects type filters across folders. Archive and table previews keep matching text in view.",
-      "Chinese text now displays correctly in previews, source view and copied text for UTF-8 HTML files without an encoding declaration."
+      "Drag a file to a common folder to move it, or hold Option to copy it in either window.",
+      "Press Shift-Command-G and paste a path to locate a file. Temporary folders stay out of File Activity.",
+      "File Activity catches up on files added to monitored locations while FileBox was closed."
     ]
   }
 }

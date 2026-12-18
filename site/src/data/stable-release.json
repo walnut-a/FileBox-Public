@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.39",
-  "build": "20261218.1918",
-  "publishedAt": "2026-12-18T11:32:15Z",
+  "version": "1.6.40",
+  "build": "20261218.2301",
+  "publishedAt": "2026-12-18T15:08:26Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.39",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.40",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.39/FileBox_v1.6.39_b20261218.1918.dmg",
-    "size": 11234718,
-    "sha256": "ce723727ebbba457e275182ab650c249f264043c791aaebb75a7d16a96062830"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.40/FileBox_v1.6.40_b20261218.2301.dmg",
+    "size": 11190235,
+    "sha256": "b259f9e4f1d024602d9c65b6c369478a9c39ccb4861240489cb51749927fa081"
   },
   "summary": {
     "zh-Hans": [
-      "把文件拖到常用目录即可移动，按住 ⌥ 再松手即可复制。主窗口和快捷窗口都支持。",
-      "按 ⇧⌘G 粘贴路径即可定位文件。临时访问的目录不会自动加入文件动态。",
-      "重新打开 FileBox 后，文件动态会自动补录退出期间在记录范围内新增的文件。"
+      "可以移除最后一个常用目录。点击侧栏的「添加常用目录」，或从 Finder 拖入文件夹，即可重新添加。",
+      "常用目录为空时，可以直接添加其他常用目录。快捷窗口也支持。",
+      "文件动态会根据记录设置，提示添加目录、选择记录目录或等待文件变化。"
     ],
     "en": [
-      "Drag a file to a common folder to move it, or hold Option to copy it in either window.",
-      "Press Shift-Command-G and paste a path to locate a file. Temporary folders stay out of File Activity.",
-      "File Activity catches up on files added to monitored locations while FileBox was closed."
+      "Remove your last common folder and add one again from the sidebar or by dragging a folder from Finder.",
+      "Add another common folder directly from an empty folder in either window.",
+      "File Activity explains how to start tracking folders or when to expect the first changes."
     ]
   }
 }

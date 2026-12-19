@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.42",
-  "build": "20261220.0008",
-  "publishedAt": "2026-12-19T16:15:08Z",
+  "version": "1.6.43",
+  "build": "20261220.0316",
+  "publishedAt": "2026-12-19T19:28:38Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.42",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.43",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.42/FileBox_v1.6.42_b20261220.0008.dmg",
-    "size": 11259637,
-    "sha256": "109dbbc0852ffdca35ce4c7d2484a43b77f33a17c5784f5f5c8d3c24693bb9f2"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.43/FileBox_v1.6.43_b20261220.0316.dmg",
+    "size": 10884672,
+    "sha256": "1138c5b2aa682c76363e960420f66600ee560bf34ee6863aed5fe20ac0be83ed"
   },
   "summary": {
     "zh-Hans": [
-      "部分子目录读不到时，文件动态会继续记录其他位置的变化，重启后也会重试。",
-      "修复大目录中的文件被误判为已删除，以及恢复时漏记新增文件的问题。",
-      "Markdown 图表显示失败时仍可复制源码，文件夹预览也会区分空目录和统计失败。"
+      "修复从 Dock 恢复主窗口后，第一次点击侧栏目录可能没有反应的问题。",
+      "修复关闭主窗口后，从菜单栏、新手引导或快捷窗口再次打开可能失败的问题。",
+      "精简安装包，减少下载量。"
     ],
     "en": [
-      "File Activity keeps recording changes in accessible folders and retries unreadable subfolders after a restart.",
-      "Fixed incorrect missing-file reports in large folders and missed additions during recovery.",
-      "Copy chart source even when rendering fails in Markdown. Folder previews distinguish empty folders from unavailable counts."
+      "Fixed a missed first click on a sidebar folder after restoring the main window from the Dock.",
+      "Fixed an issue that could prevent the main window from reopening from the menu bar, onboarding or the Quick Panel.",
+      "Reduced the installer download size."
     ]
   }
 }

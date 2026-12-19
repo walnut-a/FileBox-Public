@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.40",
-  "build": "20261218.2301",
-  "publishedAt": "2026-12-18T15:08:26Z",
+  "version": "1.6.41",
+  "build": "20261219.2124",
+  "publishedAt": "2026-12-19T13:38:38Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.40",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.41",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.40/FileBox_v1.6.40_b20261218.2301.dmg",
-    "size": 11190235,
-    "sha256": "b259f9e4f1d024602d9c65b6c369478a9c39ccb4861240489cb51749927fa081"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.41/FileBox_v1.6.41_b20261219.2124.dmg",
+    "size": 11303742,
+    "sha256": "8dd6786c4a6ead673dfcaad9b5b031360ee1799baa7b62871a2cb9a7ded61211"
   },
   "summary": {
     "zh-Hans": [
-      "可以移除最后一个常用目录。点击侧栏的「添加常用目录」，或从 Finder 拖入文件夹，即可重新添加。",
-      "常用目录为空时，可以直接添加其他常用目录。快捷窗口也支持。",
-      "文件动态会根据记录设置，提示添加目录、选择记录目录或等待文件变化。"
+      "文件动态按创建者查看时，输入或清空搜索词都会保留已选格式。",
+      "刷新或加载更多失败时，仍可预览已加载的文件，也可以就地重试。",
+      "从快捷窗口开启去重后，主窗口会跟随选中同组保留的文件。"
     ],
     "en": [
-      "Remove your last common folder and add one again from the sidebar or by dragging a folder from Finder.",
-      "Add another common folder directly from an empty folder in either window.",
-      "File Activity explains how to start tracking folders or when to expect the first changes."
+      "File Activity keeps your format filter when you type or clear a search in a folder grouped by creator.",
+      "Keep previewing loaded files and retry in place if refreshing or loading more fails.",
+      "When you hide duplicates in the quick panel, the main window selects the remaining copy in the same group."
     ]
   }
 }

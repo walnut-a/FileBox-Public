@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.41",
-  "build": "20261219.2124",
-  "publishedAt": "2026-12-19T13:38:38Z",
+  "version": "1.6.42",
+  "build": "20261220.0008",
+  "publishedAt": "2026-12-19T16:15:08Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.41",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.42",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.41/FileBox_v1.6.41_b20261219.2124.dmg",
-    "size": 11303742,
-    "sha256": "8dd6786c4a6ead673dfcaad9b5b031360ee1799baa7b62871a2cb9a7ded61211"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.42/FileBox_v1.6.42_b20261220.0008.dmg",
+    "size": 11259637,
+    "sha256": "109dbbc0852ffdca35ce4c7d2484a43b77f33a17c5784f5f5c8d3c24693bb9f2"
   },
   "summary": {
     "zh-Hans": [
-      "文件动态按创建者查看时，输入或清空搜索词都会保留已选格式。",
-      "刷新或加载更多失败时，仍可预览已加载的文件，也可以就地重试。",
-      "从快捷窗口开启去重后，主窗口会跟随选中同组保留的文件。"
+      "部分子目录读不到时，文件动态会继续记录其他位置的变化，重启后也会重试。",
+      "修复大目录中的文件被误判为已删除，以及恢复时漏记新增文件的问题。",
+      "Markdown 图表显示失败时仍可复制源码，文件夹预览也会区分空目录和统计失败。"
     ],
     "en": [
-      "File Activity keeps your format filter when you type or clear a search in a folder grouped by creator.",
-      "Keep previewing loaded files and retry in place if refreshing or loading more fails.",
-      "When you hide duplicates in the quick panel, the main window selects the remaining copy in the same group."
+      "File Activity keeps recording changes in accessible folders and retries unreadable subfolders after a restart.",
+      "Fixed incorrect missing-file reports in large folders and missed additions during recovery.",
+      "Copy chart source even when rendering fails in Markdown. Folder previews distinguish empty folders from unavailable counts."
     ]
   }
 }

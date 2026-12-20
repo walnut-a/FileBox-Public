@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.43",
-  "build": "20261220.0316",
-  "publishedAt": "2026-12-19T19:28:38Z",
+  "version": "1.6.44",
+  "build": "20261221.0339",
+  "publishedAt": "2026-12-20T19:50:45Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.43",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.44",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.43/FileBox_v1.6.43_b20261220.0316.dmg",
-    "size": 10884672,
-    "sha256": "1138c5b2aa682c76363e960420f66600ee560bf34ee6863aed5fe20ac0be83ed"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.44/FileBox_v1.6.44_b20261221.0339.dmg",
+    "size": 11227496,
+    "sha256": "2053bf4be2e2e6423abe2ad63337f59e50c5500781704b54ef8ef4f543f0249c"
   },
   "summary": {
     "zh-Hans": [
-      "修复从 Dock 恢复主窗口后，第一次点击侧栏目录可能没有反应的问题。",
-      "修复关闭主窗口后，从菜单栏、新手引导或快捷窗口再次打开可能失败的问题。",
-      "精简安装包，减少下载量。"
+      "加快大目录首屏加载，减少文件动态更新时切换目录的等待。",
+      "修复列表刷新时可能丢失选中项、搜索过早显示无匹配项的问题。",
+      "修复扫描中断或扫描期间写入新文件时，文件动态可能漏记的问题。"
     ],
     "en": [
-      "Fixed a missed first click on a sidebar folder after restoring the main window from the Dock.",
-      "Fixed an issue that could prevent the main window from reopening from the menu bar, onboarding or the Quick Panel.",
-      "Reduced the installer download size."
+      "Large folders show files sooner, and switching folders is more responsive during File Activity updates.",
+      "Fixed lost selections on refresh and premature empty search results.",
+      "Fixed missed File Activity entries when scans were interrupted or files arrived during a scan."
     ]
   }
 }

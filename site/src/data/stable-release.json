@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.44",
-  "build": "20261221.0339",
-  "publishedAt": "2026-12-20T19:50:45Z",
+  "version": "1.6.45",
+  "build": "20261221.2011",
+  "publishedAt": "2026-12-21T12:25:00Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.44",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.45",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.44/FileBox_v1.6.44_b20261221.0339.dmg",
-    "size": 11227496,
-    "sha256": "2053bf4be2e2e6423abe2ad63337f59e50c5500781704b54ef8ef4f543f0249c"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.45/FileBox_v1.6.45_b20261221.2011.dmg",
+    "size": 11250988,
+    "sha256": "e6752eb829d7707cecc147fdc1f925ae9a82a4c69b2b85c7bcfea53bb58f98a5"
   },
   "summary": {
     "zh-Hans": [
-      "加快大目录首屏加载，减少文件动态更新时切换目录的等待。",
-      "修复列表刷新时可能丢失选中项、搜索过早显示无匹配项的问题。",
-      "修复扫描中断或扫描期间写入新文件时，文件动态可能漏记的问题。"
+      "同名目录自动补上必要的上级路径，切换目录和拖放文件时更容易辨认。",
+      "目录刷新失败时保留已有列表，主窗口和快捷窗口都能提示如何重试或重新授权。",
+      "修复文件动态窄栏中的时间显示，跨年日期补上年份。"
     ],
     "en": [
-      "Large folders show files sooner, and switching folders is more responsive during File Activity updates.",
-      "Fixed lost selections on refresh and premature empty search results.",
-      "Fixed missed File Activity entries when scans were interrupted or files arrived during a scan."
+      "Folders with identical names show enough of their parent paths to tell them apart when switching folders or dropping files.",
+      "Both windows keep files visible if a refresh fails and explain how to retry or restore access.",
+      "Fixed incorrect times in narrow File Activity lists and added the year to dates outside the current year."
     ]
   }
 }

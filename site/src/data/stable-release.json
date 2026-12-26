@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.46",
-  "build": "20261227.0024",
-  "publishedAt": "2026-12-26T16:33:28Z",
+  "version": "1.6.47",
+  "build": "20261227.0159",
+  "publishedAt": "2026-12-26T18:08:09Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.46",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.47",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.46/FileBox_v1.6.46_b20261227.0024.dmg",
-    "size": 11543767,
-    "sha256": "e582be2433160355339e8292b9dfb7dab4ba305dee5e664576c8c9022fb7aa75"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.47/FileBox_v1.6.47_b20261227.0159.dmg",
+    "size": 11512502,
+    "sha256": "e4d8a53ade87f87dd7e7ab9f08c6e7d5d4738290986ee14f71a7e16411c0dc1d"
   },
   "summary": {
     "zh-Hans": [
-      "多选文件后按 ⇧⌘A 加入暂存，跨目录选齐后一并复制或拖出。按 ⇧⌘L 查看关联文件。",
-      "在文件列表中按 ⌘Z 撤销移动或重命名。复制大文件可查看进度，中断后可只重试未完成项。",
-      "两窗统一用 ⌘0 打开文件动态，⌘1–9 切换常用目录。双击侧栏「文件动态」返回当前总览。"
+      "暂存清单新增文件图标，方便核对名称和来源目录。",
+      "多选或从暂存拖出时，预览显示最多三个文件图标和系统数量角标。",
+      "移除应用内「关联文件」和 ⇧⌘L 快捷键。CLI 和 MCP 仍支持相关查询。"
     ],
     "en": [
-      "Press ⇧⌘A to gather selected files from different folders on the Shelf, then copy or drag them together. Press ⇧⌘L for Related Files.",
-      "Use ⌘Z in a file list to undo a move or rename. Track large copies and retry only unfinished items.",
-      "Both windows now use ⌘0 for File Activity and ⌘1–9 for favorite folders. Double-click File Activity to return to the current overview."
+      "The Shelf now shows icons alongside file names and locations.",
+      "Drag a selection or the contents of the Shelf to see up to three file icons and the macOS count badge.",
+      "The Related Files menu and ⇧⌘L shortcut have been removed. CLI and MCP queries remain available."
     ]
   }
 }

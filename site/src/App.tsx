@@ -162,7 +162,7 @@ const copy: Record<Locale, SiteCopy> = {
       {
         id: "quickPanel",
         title: "全键盘快捷窗口",
-        body: "按下全局快捷键随时呼出悬浮面板，不打断当前工作。Tab 切目录、Space 空格预览、回车直开或一键复制路径，拖拽流转一步到位。",
+        body: "主窗口和快捷窗口都能用 ⌘0 查看文件动态，用 ⌘1–9 打开常用目录。多选文件后按 ⇧⌘A 加入暂存，跨目录选齐后一并复制或拖出。",
         meta: "⌃⌥Space 全局呼出 · Tab 切目录 · 记住宽高位置",
         visual: "quick",
         caption: "快捷窗口 · Tab 切目录 · Space 空格预览 · ↵ 直接打开"
@@ -230,7 +230,7 @@ const copy: Record<Locale, SiteCopy> = {
       }
     ],
     cliTitle: "让 AI 助手整理文件夹日报",
-    cliLead: "在「设置 → 高级 → 命令行工具」安装 FileBox CLI。按目录查询动态、统计文件类型，或对比两次快照。配合 Skill 和定时任务，每天整理一份报告。",
+    cliLead: "在「设置 → 高级 → 命令行工具」安装 CLI，查询动态、统计格式或比较目录快照。支持 MCP 的助手也能通过 filebox mcp 在本机按需查询。",
     cliExamples: cliExamples("zh"),
     copyCommand: "复制命令",
     copied: "已复制",
@@ -277,7 +277,7 @@ const copy: Record<Locale, SiteCopy> = {
       {
         id: "quickPanel",
         title: "Keyboard-First Quick Panel",
-        body: "Summon a compact floating panel from any app. Switch folders with Tab, preview with Space, open with Return, copy paths, or drag straight into your workflow.",
+        body: "In either window, press ⌘0 for File Activity or ⌘1–9 for folders. Use ⇧⌘A to add files from different folders to the Shelf, then copy or drag them together.",
         meta: "⌃⌥Space anywhere · Tab to switch · Remembers size",
         visual: "quick",
         caption: "Quick Panel · Tab to switch · Space to preview · ↵ to open"
@@ -345,7 +345,7 @@ const copy: Record<Locale, SiteCopy> = {
       }
     ],
     cliTitle: "Turn folder activity into a daily report",
-    cliLead: "Install the FileBox CLI in Settings → Advanced. Check recent changes, count files by type, or compare snapshots without editing your files. Pair the Skill with a scheduled task for a daily report.",
+    cliLead: "Install the CLI in Settings → Advanced to check changes, count files by type or compare snapshots. MCP clients can run filebox mcp for local queries.",
     cliExamples: cliExamples("en"),
     copyCommand: "Copy",
     copied: "Copied",

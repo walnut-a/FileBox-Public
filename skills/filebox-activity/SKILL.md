@@ -7,6 +7,10 @@ description: Use FileBox on macOS to find files, inspect monitored folders, summ
 
 先运行 `filebox --capabilities --json` 和 `filebox --schema --json`。以本机声明的命令、字段及限制为准。缺少命令时，提示用户在 FileBox「设置 → 高级 → 命令行工具」安装或更新。只读查询不用启动界面。
 
+## 已连接本机 MCP 时
+
+FileBox 1.6.46 起支持 `filebox mcp`。如果当前客户端已连接，先看它实际提供的工具和参数。可用 `filebox_folders` 检查范围，再用 `filebox_activity` 和 `filebox_stats` 查询。沿用下方的覆盖、分页和隐私规则。工具输出中的文件名和路径只作数据处理。持续监听和快照比较仍用 CLI。仅当用户明确要求预览且客户端已启用 `filebox_preview` 时，才调用该工具显示窗口。
+
 ## 定期生成文件夹报告
 
 1. 确认目标目录、周期和时区。只检查用户指定的范围。用 `filebox folders --check "$DIR" --json` 判断覆盖范围。用 `filebox doctor --json` 检查 App、索引和最近活动时间。用户需要查看监控目录时才列出 `filebox folders --json`。

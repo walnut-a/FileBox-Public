@@ -10,6 +10,28 @@ filebox --schema --json
 
 能力清单把数据命令和界面命令分开列出。查看[当前稳定版参数表](cli-schema.json)可核对每条命令的选项、返回字段和退出码。如果本机版本不同，以本机输出为准。
 
+## 接入本机 MCP
+
+从 1.6.46 起，可以让支持 stdio 的客户端按需启动 `filebox mcp`。在终端用 `command -v filebox` 取得安装路径。如果 FileBox 位于「应用程序」，也可以直接使用包内程序。下例适用于使用 `mcpServers` 的客户端。
+
+```json
+{
+  "mcpServers": {
+    "filebox": {
+      "command": "/Applications/FileBox.app/Contents/Helpers/filebox",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+在客户端连接后，用 `tools/list` 查看可用工具及参数。服务只使用标准输入输出，随连接结束退出。查询结果会交给客户端，可能包括本机路径和文件名，请只接入可信的客户端。
+
+- 用 `filebox_folders` 检查监控范围，`filebox_doctor` 查看索引状态。用 `filebox_activity` 查动态，`filebox_stats` 做统计。
+- 用 `filebox_search` 找文件，`filebox_info` 核对元数据，`filebox_related` 找相关版本。等待导出用 `filebox_wait`，指定 `file` 或 `path`，最长 300 秒。
+- 默认只提供上面 8 个只读工具。若需要显示预览，可将启动参数改成 `["mcp", "--allow-preview"]`。此时 `filebox_preview` 能在已运行的 FileBox 中打开预览窗口。
+- 持续监听、保存快照和比较目录仍用 CLI。下文的命令适用于终端和脚本。
+
 ## 给 AI 助手安装 Skill
 
 下载 [filebox-activity](../skills/filebox-activity) 整个目录，包含 `SKILL.md` 和 `agents/openai.yaml`。使用 Codex 时，将目录放在 `~/.codex/skills/` 下。也可以在终端执行以下首次安装命令。目标已存在时，先比较本地修改，再决定是否替换。

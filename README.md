@@ -42,6 +42,8 @@ FileBox 完全在本地运行，无需账号也不上传任何文件数据。
 
 - 默认提供「下载」，点击侧栏 `+` 或在主窗口/快捷窗口右键任意文件夹即可固定为常用目录，并自动联动「文件动态」。
 - 全局快捷键（默认 `⌃⌥Space`）呼出轻量**快捷窗口**，支持 `Tab` 切目录、`Space` 独立预览、复制路径、拖拽流转，以及可选的本地**文件夹同步**任务。
+- 在主窗口和快捷窗口按 `⌘0` 查看文件动态，按 `⌘1–9` 打开常用目录。双击侧栏「文件动态」返回当前视图总览。
+- 多选后按 `⇧⌘A` 把不同目录的文件加入暂存，再一起复制或拖出。选中文件后按 `⇧⌘L` 查看关联文件。
 - 支持系统浅色（暖纸）与深色（暖炭）两种外观。
 
 <img src="site/public/images/filebox-demo-quick.png" alt="FileBox 快捷窗口" width="440">
@@ -59,6 +61,8 @@ filebox folders --check "$HOME/Downloads" --json
 filebox activity --all --path "$HOME/Downloads" --since 24h --flat --json
 filebox stats --all --path "$HOME/Downloads" --since 24h --group-by extension --json
 ```
+
+从 1.6.46 起，同一个程序还可通过 `filebox mcp` 为本机 AI 客户端提供 8 个只读工具。[查看 MCP 配置示例](./docs/agent-cli-and-skill.md#接入本机-mcp)。
 
 [CLI 使用说明与日报示例](./docs/agent-cli-and-skill.md) · [安装 filebox-activity Skill](./skills/filebox-activity) · [命令和参数表](./docs/cli-schema.json)
 

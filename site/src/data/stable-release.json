@@ -1,27 +1,25 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.50",
-  "build": "20261228.0104",
-  "publishedAt": "2026-12-27T17:11:52Z",
+  "version": "1.6.51",
+  "build": "20261228.0255",
+  "publishedAt": "2026-12-27T19:16:18Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.50",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.51",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.50/FileBox_v1.6.50_b20261228.0104.dmg",
-    "size": 11543114,
-    "sha256": "aa695bc91512e93dcd9e5d9883654d55473cd4842c955be0546d0824056f0730"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.51/FileBox_v1.6.51_b20261228.0255.dmg",
+    "size": 11542606,
+    "sha256": "df1ddc799b8b65be24bf202242f9664fdd8968698d21cd5fd51fde911109d90b"
   },
   "summary": {
     "zh-Hans": [
-      "文件动态在后台运行时占用更少 CPU，批量安装或删除项目依赖时也更轻量。",
-      "新增、移动或移除 Git 工作树时，优先刷新受影响的项目。",
-      "系统漏报文件变化后，补扫时的 CPU 峰值更低，部分文件可能稍晚出现。"
+      "macOS 漏报文件变化后，文件动态能更快完成补扫，遗漏的文件也能更早出现。",
+      "核对大量文件时，FileBox 减少了重复筛选和排序，降低了补扫所需的 CPU 时间。"
     ],
     "en": [
-      "File Activity uses less CPU while idle and when you install or remove many project dependencies.",
-      "Adding, moving or removing a Git worktree now triggers a refresh of the affected project first.",
-      "Recovery scans use less peak CPU after macOS misses file changes. Some files may take longer to appear."
+      "File Activity catches up faster when macOS misses file changes, so missing files can appear sooner.",
+      "FileBox spends less CPU time rechecking large folders by avoiding repeated filtering and sorting."
     ]
   }
 }

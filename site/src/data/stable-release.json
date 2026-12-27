@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.48",
-  "build": "20261227.1632",
-  "publishedAt": "2026-12-27T08:42:50Z",
+  "version": "1.6.49",
+  "build": "20261227.2003",
+  "publishedAt": "2026-12-27T12:13:38Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.48",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.49",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.48/FileBox_v1.6.48_b20261227.1632.dmg",
-    "size": 11516851,
-    "sha256": "b825f576d7d4f598d5203fe2732c0eb0acfcd8034061cb3868eccd96cd68432f"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.49/FileBox_v1.6.49_b20261227.2003.dmg",
+    "size": 11524150,
+    "sha256": "3c2d2b984975db3ed4c6c03db46c94202e270020c8ad71729aec917ccb5bd915"
   },
   "summary": {
     "zh-Hans": [
-      "暂存入口固定在底栏左侧。文件被替换或另一窗口更改清单时，会提示你重新核对。",
-      "批量拖入按原顺序处理。若无法读全来源，整批停止并提示重新拖入。",
-      "列表刷新后保留仍可见的多选项。在失效文件上按 ⇧↑ 或 ⇧↓ 不再跳到列表首尾。"
+      "大目录里的滚动、多选和窗口缩放更流畅。",
+      "按住鼠标时列表发生变化，不会误选或拖走另一份文件。",
+      "加载下一页时保留滚动位置，列表底部的长文件名选中后能完整展开。"
     ],
     "en": [
-      "The Shelf stays on the left. FileBox asks you to review changes if a file is replaced or another window edits the Shelf.",
-      "Drops preserve the original order. If a source cannot be read, the whole drop stops before any files are transferred.",
-      "Refreshing keeps selected files that are still visible. Shift-arrow on an unavailable file no longer jumps to the start or end."
+      "Scrolling, selecting multiple files and resizing the window are smoother in large folders.",
+      "When the list changes during a click or drag, FileBox no longer targets a different file.",
+      "Loading the next page keeps your place. Long names expand fully when selected near the bottom of the list."
     ]
   }
 }

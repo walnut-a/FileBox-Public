@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.49",
-  "build": "20261227.2003",
-  "publishedAt": "2026-12-27T12:13:38Z",
+  "version": "1.6.50",
+  "build": "20261228.0104",
+  "publishedAt": "2026-12-27T17:11:52Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.49",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.50",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.49/FileBox_v1.6.49_b20261227.2003.dmg",
-    "size": 11524150,
-    "sha256": "3c2d2b984975db3ed4c6c03db46c94202e270020c8ad71729aec917ccb5bd915"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.50/FileBox_v1.6.50_b20261228.0104.dmg",
+    "size": 11543114,
+    "sha256": "aa695bc91512e93dcd9e5d9883654d55473cd4842c955be0546d0824056f0730"
   },
   "summary": {
     "zh-Hans": [
-      "大目录里的滚动、多选和窗口缩放更流畅。",
-      "按住鼠标时列表发生变化，不会误选或拖走另一份文件。",
-      "加载下一页时保留滚动位置，列表底部的长文件名选中后能完整展开。"
+      "文件动态在后台运行时占用更少 CPU，批量安装或删除项目依赖时也更轻量。",
+      "新增、移动或移除 Git 工作树时，优先刷新受影响的项目。",
+      "系统漏报文件变化后，补扫时的 CPU 峰值更低，部分文件可能稍晚出现。"
     ],
     "en": [
-      "Scrolling, selecting multiple files and resizing the window are smoother in large folders.",
-      "When the list changes during a click or drag, FileBox no longer targets a different file.",
-      "Loading the next page keeps your place. Long names expand fully when selected near the bottom of the list."
+      "File Activity uses less CPU while idle and when you install or remove many project dependencies.",
+      "Adding, moving or removing a Git worktree now triggers a refresh of the affected project first.",
+      "Recovery scans use less peak CPU after macOS misses file changes. Some files may take longer to appear."
     ]
   }
 }

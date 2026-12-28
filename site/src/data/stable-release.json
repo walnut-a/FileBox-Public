@@ -1,25 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.51",
-  "build": "20261228.0255",
-  "publishedAt": "2026-12-27T19:16:18Z",
+  "version": "1.6.52",
+  "build": "20261229.0314",
+  "publishedAt": "2026-12-28T19:37:53Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.51",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.52",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.51/FileBox_v1.6.51_b20261228.0255.dmg",
-    "size": 11542606,
-    "sha256": "df1ddc799b8b65be24bf202242f9664fdd8968698d21cd5fd51fde911109d90b"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.52/FileBox_v1.6.52_b20261229.0314.dmg",
+    "size": 11469175,
+    "sha256": "1d67c8ddf3cab17ba4c5ebc272c5dbe66ed4cc26dfd9bfce8632b3475b4b25c9"
   },
   "summary": {
     "zh-Hans": [
-      "macOS 漏报文件变化后，文件动态能更快完成补扫，遗漏的文件也能更早出现。",
-      "核对大量文件时，FileBox 减少了重复筛选和排序，降低了补扫所需的 CPU 时间。"
+      "多选后右键新建文件夹，或拖到列表底部建夹归档。按住 ⌥ 拖放可以保留原件。",
+      "暂存文件可直接复制或移动到当前文件夹。误移除或清空后，7 秒内可撤销。",
+      "暂存条可停靠在窗口四角。全是图片时显示缩略图，混合文件显示名称、来源和大小。"
     ],
     "en": [
-      "File Activity catches up faster when macOS misses file changes, so missing files can appear sooner.",
-      "FileBox spends less CPU time rechecking large folders by avoiding repeated filtering and sorting."
+      "Group selected files into a new folder from the context menu or by dragging. Hold Option while dragging to copy.",
+      "Copy or move staged files into the current folder. Undo removing or clearing items within seven seconds.",
+      "Dock the shelf in any corner. Photos appear as thumbnails, and mixed files show their names, locations and sizes."
     ]
   }
 }

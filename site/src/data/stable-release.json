@@ -1,25 +1,27 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "1.6.53",
-  "build": "20261230.0420",
-  "publishedAt": "2026-12-29T20:35:51Z",
+  "version": "1.6.54",
+  "build": "20270102.1548",
+  "publishedAt": "2027-01-02T08:20:13Z",
   "minimumSystemVersion": "14.0",
   "downloadPageURL": "https://getfilebox.app/#download",
-  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.53",
+  "releaseNotesURL": "https://github.com/walnut-a/FileBox-Public/releases/tag/V1.6.54",
   "asset": {
-    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.53/FileBox_v1.6.53_b20261230.0420.dmg",
-    "size": 11454207,
-    "sha256": "f5b650856185e3438b7a5fc1004e39cebf0b9b2bde6ff26bf9f273c726682c0a"
+    "url": "https://github.com/walnut-a/FileBox-Public/releases/download/V1.6.54/FileBox_v1.6.54_b20270102.1548.dmg",
+    "size": 12428758,
+    "sha256": "26b9682882603189301317d756bf020927e335ba81d3d25da46c05016f906ffb"
   },
   "summary": {
     "zh-Hans": [
-      "从支持联动的应用预览文件时，只打开预览面板，键盘焦点留在原来的应用。",
-      "在搜索结果中用方向键切换文件，预览会跟着更新。收起预览后可以接着搜索。"
+      "主窗口和快捷窗口统一了搜索规则。同一文件只显示一次，不同目录里的同名文件分别保留。",
+      "修复按来源标签查找时快捷窗口漏掉文件，以及目录刷新后部分标签失效的问题。",
+      "优化中文和拼音连续搜索，原有搜索范围和文件动态保持不变。"
     ],
     "en": [
-      "Preview files from a compatible app without bringing the FileBox main window forward or losing keyboard focus.",
-      "Use the arrow keys in search results to preview another file in the same panel. Close the preview to continue searching."
+      "The main window and Quick Panel now use the same search rules. Each file appears once, and files with the same name in different folders stay separate.",
+      "Fixed missing Quick Panel results when searching by source label and lost matches after a folder refresh.",
+      "Improved repeated Chinese and pinyin searches while keeping your search scope and Recent Activity unchanged."
     ]
   }
 }
